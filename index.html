@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Cours d'arabe : 5 leçons, 26 fiches de grammaire et 215 mots à réviser en cartes mémoire. Ta progression est sauvegardée dans ton navigateur." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#14532d" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101613" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Cours d'arabe" />
+    <meta name="application-name" content="Cours d'arabe" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+    <title>Cours d'arabe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f8f5;
+        --surface: #ffffff;
+        --surface-alt: #eef3ec;
+        --text: #1a2420;
+        --dim: #5d6f64;
+        --border: #dde5dc;
+        --accent: #166534;
+        --accent-deep: #14532d;
+        --on-accent: #ffffff;
+        --warm: #c2410c;
+        --warm-soft: #fdf0e7;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --surface: #1a211d;
+          --surface-alt: #222b26;
+          --text: #edf2ee;
+          --dim: #9db0a4;
+          --border: #2c3831;
+          --accent: #4ade80;
+          --accent-deep: #bbf7d0;
+          --on-accent: #052e16;
+          --warm: #fb923c;
+          --warm-soft: #33231a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, input:not([type="checkbox"]) { min-height: 2.5rem; font: inherit; }
+      button { cursor: pointer; }
+      .font-arabic { font-family: "Amiri", "Traditional Arabic", serif; }
+      main { max-width: 48rem; margin: 0 auto; padding: 0 1rem 2.5rem; }
+
+      /* Bandeau de progression */
+      .hero { padding-top: 1.25rem; }
+      .hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+      .bismillah { margin: 0; font-size: 1.9rem; line-height: 1.3; color: var(--accent-deep); text-align: left; }
+      .hero-stats { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--dim); }
+      .btn-primary {
+        flex-shrink: 0; border: 0; border-radius: 999px; background: var(--accent);
+        color: var(--on-accent); padding: 0.55rem 1.1rem; font-size: 0.9rem; font-weight: 600;
+      }
+      .progress-track { margin-top: 0.75rem; height: 0.5rem; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
+      .progress-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.3s ease; }
+      .storage-note { margin: 0.6rem 0 0; font-size: 0.82rem; line-height: 1.45; color: var(--dim); }
+
+      /* Installation en application */
+      .install-box {
+        margin-top: 0.9rem; border: 1px solid var(--border); border-radius: var(--radius);
+        background: var(--surface); padding: 0.9rem 1rem;
+      }
+      .install-row { display: flex; align-items: center; gap: 0.85rem; }
+      .install-icon { width: 3rem; height: 3rem; border-radius: 0.7rem; flex-shrink: 0; }
+      .install-text { flex: 1; min-width: 0; }
+      .install-title { margin: 0; font-size: 0.95rem; font-weight: 650; }
+      .install-sub { margin: 0.15rem 0 0; font-size: 0.85rem; line-height: 1.45; color: var(--dim); }
+      .install-btn {
+        flex-shrink: 0; border: 0; border-radius: 999px; background: var(--accent);
+        color: var(--on-accent); padding: 0.55rem 1rem; font-size: 0.88rem; font-weight: 650;
+        display: inline-flex; align-items: center; gap: 0.45rem;
+      }
+      .install-btn svg { width: 1rem; height: 1rem; }
+      @media (max-width: 479px) {
+        .install-row { flex-wrap: wrap; }
+        .install-btn { width: 100%; justify-content: center; }
+      }
+      .install-steps { margin-top: 0.85rem; border-top: 1px solid var(--border); padding-top: 0.85rem; }
+      .install-steps p { margin: 0; font-size: 0.9rem; font-weight: 650; }
+      .install-steps ol { margin: 0.5rem 0 0; padding-left: 1.3rem; font-size: 0.9rem; line-height: 1.65; }
+      .install-steps .install-note { margin-top: 0.6rem; font-size: 0.83rem; line-height: 1.5; font-weight: 400; color: var(--dim); }
+      .install-done { margin: 0; font-size: 0.92rem; font-weight: 600; color: var(--accent-deep); }
+
+      /* Onglets */
+      .tabs-bar { position: sticky; top: 0; z-index: 10; margin: 1.1rem -1rem 0; padding: 0.5rem 1rem; background: var(--bg); }
+      .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: 999px; background: var(--surface); padding: 0.25rem; }
+      .tabs button {
+        border: 0; background: transparent; border-radius: 999px; padding: 0.5rem 0.2rem;
+        font-size: 0.82rem; font-weight: 600; color: var(--dim); white-space: nowrap;
+      }
+      @media (min-width: 480px) { .tabs button { font-size: 0.9rem; } }
+      .tabs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+      section.tab-panel { margin-top: 0.75rem; }
+      h2.panel-title { font-size: 1.12rem; font-weight: 650; margin: 0.25rem 0 0; }
+      .panel-intro { margin: 0.3rem 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--dim); }
+      .empty { margin: 2rem 0; text-align: center; color: var(--dim); }
+
+      /* Cartes leçons et fiches */
+      ul.cards { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+      .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); padding: 1rem; }
+      .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+      .card h3 { margin: 0; font-size: 1rem; font-weight: 650; }
+      .card .pages { margin: 0.15rem 0 0; font-size: 0.88rem; color: var(--dim); }
+      .badge { flex-shrink: 0; border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.75rem; font-weight: 650; background: var(--surface-alt); color: var(--dim); }
+      .badge.done { background: var(--accent); color: var(--on-accent); }
+      .badge.doing { background: var(--warm-soft); color: var(--warm); }
+      .card .notes { margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.55; white-space: pre-wrap; }
+      .card .words-line { margin: 0.55rem 0 0; font-size: 0.88rem; line-height: 1.6; color: var(--dim); }
+      .card .words-line .font-arabic { font-size: 1.05rem; color: var(--text); }
+      .status-row { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+      .chip {
+        border: 1px solid var(--border); background: var(--surface); color: var(--dim);
+        border-radius: 999px; padding: 0.4rem 0.85rem; font-size: 0.88rem;
+      }
+      .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-alt); color: var(--accent-deep); font-weight: 650; }
+      .link-btn { border: 0; background: transparent; color: var(--accent-deep); font-weight: 600; font-size: 0.88rem; padding: 0.4rem 0.5rem; margin-left: auto; }
+
+      /* Filtres */
+      .filters { margin-top: 1rem; display: grid; gap: 0.6rem; }
+      .filters .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+      .search-input, .select {
+        border: 1px solid var(--border); border-radius: 0.75rem; background: var(--surface);
+        color: var(--text); padding: 0.55rem 0.8rem; font-size: 1rem; outline: none;
+      }
+      .search-input { width: 100%; }
+      .search-input:focus, .select:focus { border-color: var(--accent); }
+      .select { border-radius: 999px; font-size: 0.88rem; padding: 0.4rem 0.7rem; max-width: 100%; }
+      .count-line { margin: 0.7rem 0 0; font-size: 0.85rem; color: var(--dim); }
+
+      /* Fiches */
+      .fiche-card { padding: 0; overflow: hidden; }
+      .fiche-toggle { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: inherit; padding: 1rem; }
+      .fiche-toggle .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+      .fiche-title { display: block; font-size: 1rem; font-weight: 650; line-height: 1.45; }
+      .fiche-summary { display: block; margin-top: 0.15rem; font-size: 0.88rem; line-height: 1.5; color: var(--dim); }
+      .fiche-meta { display: block; margin-top: 0.3rem; font-size: 0.78rem; color: var(--dim); }
+      .fiche-chevron { flex-shrink: 0; font-size: 1.1rem; color: var(--dim); line-height: 1.4; }
+      .fiche-body { border-top: 1px solid var(--border); padding: 1rem; }
+      .fiche-body p { margin: 0 0 0.35rem; font-size: 0.92rem; line-height: 1.65; }
+      .fiche-body .spacer { height: 0.5rem; }
+      .fiche-body h4 { margin: 1rem 0 0.5rem; font-size: 0.88rem; font-weight: 650; color: var(--accent-deep); }
+      ul.examples { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+      ul.examples li { border-radius: 0.75rem; background: var(--surface-alt); padding: 0.55rem 0.8rem; }
+      ul.examples .ar { margin: 0; text-align: right; font-size: 1.45rem; line-height: 1.5; color: var(--accent-deep); }
+      ul.examples .fr { margin: 0.1rem 0 0; font-size: 0.88rem; line-height: 1.5; }
+      bdi.font-arabic { font-size: 1.18em; }
+
+      /* Vocabulaire */
+      ul.word-list { list-style: none; margin: 0.8rem 0 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+      ul.word-list li { padding: 0.85rem 1rem; }
+      ul.word-list li + li { border-top: 1px solid var(--border); }
+      .word-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+      .word-fr { margin: 0; font-size: 1rem; font-weight: 650; }
+      .word-meta { margin: 0.15rem 0 0; font-size: 0.85rem; color: var(--dim); line-height: 1.5; }
+      .word-mastery { margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--dim); }
+      .word-mastery .acquis { color: var(--accent-deep); font-weight: 650; }
+      .word-ar { margin: 0; flex-shrink: 0; font-size: 1.8rem; line-height: 1.45; color: var(--accent-deep); text-align: right; max-width: 55%; }
+
+      /* Révision */
+      .review-controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+      .segmented { display: flex; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); padding: 0.25rem; }
+      .segmented button { border: 0; background: transparent; border-radius: 999px; padding: 0.4rem 0.8rem; font-size: 0.88rem; font-weight: 550; color: var(--dim); }
+      .segmented button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+      .check-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--dim); padding: 0.4rem 0; cursor: pointer; }
+      .check-label input { width: 1.3rem; height: 1.3rem; accent-color: var(--accent); }
+      .review-center { margin-top: 2.5rem; text-align: center; }
+      .review-big-ar { margin: 0; font-size: 3.1rem; line-height: 1.4; color: var(--accent-deep); }
+      .review-center p { color: var(--dim); line-height: 1.55; }
+      .btn-big { border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); padding: 0.8rem 1.6rem; font-size: 1rem; font-weight: 650; margin-top: 1.1rem; }
+      .btn-big:disabled { opacity: 0.5; cursor: default; }
+      .btn-ghost { border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); padding: 0.8rem 1.6rem; font-size: 1rem; font-weight: 650; margin-top: 1.1rem; }
+      .session-meta { margin-top: 1.4rem; text-align: center; font-size: 0.88rem; color: var(--dim); }
+      .session-track { max-width: 28rem; margin: 0.5rem auto 0; }
+      .flashcard {
+        margin-top: 1.2rem; width: 100%; min-height: 16rem; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; text-align: center;
+        border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+        color: inherit; padding: 2.2rem 1.4rem; box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+      }
+      .flashcard .ar { font-size: 3.4rem; line-height: 1.5; color: var(--accent-deep); }
+      .flashcard .fr { font-size: 2.1rem; font-weight: 650; line-height: 1.3; }
+      .flashcard .answer-fr { margin-top: 1rem; font-size: 1.45rem; font-weight: 650; }
+      .flashcard .answer-ar { margin-top: 0.8rem; }
+      .flashcard .translit { margin-top: 0.35rem; font-size: 0.9rem; color: var(--dim); }
+      .flashcard .hint { margin-top: 1rem; font-size: 0.88rem; color: var(--dim); }
+      .flashcard .word-notes { margin-top: 0.7rem; font-size: 0.88rem; color: var(--dim); }
+      .answer-row { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      .btn-again { border: 1px solid var(--warm); border-radius: 999px; background: var(--warm-soft); color: var(--warm); padding: 0.8rem 1rem; font-size: 1rem; font-weight: 650; }
+      .btn-known { border: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); padding: 0.8rem 1rem; font-size: 1rem; font-weight: 650; }
+      .btn-show { margin-top: 1rem; width: 100%; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); padding: 0.8rem 1rem; font-size: 1rem; font-weight: 650; }
+      .btn-stop { margin-top: 0.6rem; width: 100%; border: 0; background: transparent; color: var(--dim); font-size: 0.9rem; font-weight: 550; padding: 0.55rem; }
+
+      footer { margin-top: 2.8rem; border-top: 1px solid var(--border); padding-top: 1.1rem; }
+      footer p { margin: 0; font-size: 0.85rem; line-height: 1.55; color: var(--dim); }
+      .reset-btn { margin-top: 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--warm); padding: 0.45rem 1rem; font-size: 0.88rem; font-weight: 600; }
+      .reset-btn.confirm { background: var(--warm); border-color: var(--warm); color: #fff; }
+      .notice { margin-top: 0.8rem; border-radius: 0.75rem; background: var(--warm-soft); color: var(--warm); padding: 0.6rem 0.8rem; font-size: 0.88rem; }
+      [hidden] { display: none !important; }
+      @media (prefers-reduced-motion: reduce) { .progress-fill { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-label="Ta progression">
+        <div class="hero-row">
+          <div>
+            <p class="bismillah font-arabic" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ</p>
+            <p class="hero-stats" id="hero-stats"></p>
+          </div>
+          <button type="button" class="btn-primary" id="hero-review-btn">Réviser</button>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Leçons terminées" aria-valuemin="0" id="hero-progress">
+          <div class="progress-fill" id="hero-progress-fill" style="width:0%"></div>
+        </div>
+        <p class="storage-note">
+          Cours d'arabe en 5 leçons : fiches de grammaire, vocabulaire et cartes mémoire.
+          Ta progression (leçons, mots acquis) est sauvegardée dans ce navigateur, sur cet
+          appareil uniquement — sans compte. Elle ne te suit pas sur un autre téléphone ou
+          ordinateur, et disparaît si tu effaces les données de ton navigateur.
+        </p>
+        <p class="notice" id="storage-warning" hidden>
+          Ton navigateur refuse la sauvegarde locale : ta progression ne sera gardée que
+          pendant cette visite.
+        </p>
+        <div class="install-box" id="install-box" hidden>
+          <div class="install-row" id="install-row">
+            <img class="install-icon" src="data:image/png;base64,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" alt="" width="48" height="48" />
+            <div class="install-text">
+              <p class="install-title">Cours d'arabe en application</p>
+              <p class="install-sub">
+                Ajoute le site à ton écran d'accueil : il s'ouvrira comme une application,
+                avec sa propre icône, sur Android et iPhone.
+              </p>
+            </div>
+            <button type="button" class="install-btn" id="install-btn" aria-expanded="false" aria-controls="install-steps">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+              Installer l'application
+            </button>
+          </div>
+          <div class="install-steps" id="install-steps" hidden></div>
+          <p class="install-done" id="install-done" hidden>
+            Application installée : tu la trouveras sur ton écran d'accueil.
+          </p>
+        </div>
+      </section>
+
+      <nav class="tabs-bar" aria-label="Sections">
+        <div class="tabs" id="tabs">
+          <button type="button" data-tab="lecons" aria-pressed="true">Leçons</button>
+          <button type="button" data-tab="fiches" aria-pressed="false">Fiches</button>
+          <button type="button" data-tab="vocabulaire" aria-pressed="false">Vocabulaire</button>
+          <button type="button" data-tab="reviser" aria-pressed="false">Réviser</button>
+        </div>
+      </nav>
+
+      <section class="tab-panel" id="panel-lecons" aria-label="Les leçons">
+        <h2 class="panel-title">Les leçons</h2>
+        <p class="panel-intro">Marque l'avancement de chaque leçon : il est sauvegardé sur ton appareil.</p>
+        <ul class="cards" id="lessons-list"></ul>
+      </section>
+
+      <section class="tab-panel" id="panel-fiches" aria-label="Les fiches" hidden>
+        <h2 class="panel-title">Fiches</h2>
+        <p class="panel-intro">Grammaire et points clés relevés dans les exercices des leçons. Touche une fiche pour l'ouvrir.</p>
+        <div class="filters">
+          <div class="row" id="fiche-kind-filters"></div>
+          <div class="row">
+            <select class="select" id="fiche-lesson-filter" aria-label="Filtrer les fiches par leçon"></select>
+          </div>
+        </div>
+        <p class="count-line" id="fiche-count"></p>
+        <ul class="cards" id="fiches-list"></ul>
+      </section>
+
+      <section class="tab-panel" id="panel-vocabulaire" aria-label="Le vocabulaire" hidden>
+        <h2 class="panel-title">Vocabulaire</h2>
+        <div class="filters">
+          <input type="search" class="search-input" id="vocab-search" aria-label="Rechercher un mot"
+                 placeholder="Rechercher en arabe, en français ou en translittération…" />
+          <div class="row" id="vocab-mastery-filters"></div>
+          <div class="row">
+            <select class="select" id="vocab-lesson-filter" aria-label="Filtrer par leçon"></select>
+            <select class="select" id="vocab-category-filter" aria-label="Filtrer par catégorie"></select>
+          </div>
+        </div>
+        <p class="count-line" id="vocab-count"></p>
+        <ul class="word-list" id="vocab-list"></ul>
+        <p class="empty" id="vocab-empty" hidden>Aucun mot ne correspond à ce filtre.</p>
+      </section>
+
+      <section class="tab-panel" id="panel-reviser" aria-label="Révision en cartes mémoire" hidden>
+        <div class="review-controls">
+          <div class="segmented" role="group" aria-label="Sens de la révision" id="direction-toggle">
+            <button type="button" data-direction="ar-fr" aria-pressed="true">Arabe → français</button>
+            <button type="button" data-direction="fr-ar" aria-pressed="false">Français → arabe</button>
+          </div>
+          <select class="select" id="review-lesson-filter" aria-label="Réviser une leçon précise"></select>
+          <label class="check-label">
+            <input type="checkbox" id="review-only-towork" />
+            Seulement les mots non acquis
+          </label>
+        </div>
+        <div id="review-area"></div>
+      </section>
+
+      <footer>
+        <p>
+          Un mot devient « acquis » après 3 bonnes réponses en cartes mémoire. Si tu te
+          trompes, il repasse « en cours ». Tout est conservé localement, dans le navigateur
+          de chaque visiteur : chacun a sa propre progression, rien n'est partagé ni envoyé
+          sur un serveur.
+        </p>
+        <button type="button" class="reset-btn" id="reset-btn">Réinitialiser ma progression</button>
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+      var DATA = {"lessons":[{"id":1,"title":"Leçon 1","pages":"Pages 7 à 12","notes":"Dialogue avec Hāshim et le professeur. Exercices sur إِنَّ / لَعَلَّ et ذُو."},{"id":2,"title":"Leçon 2","pages":"Pages 13 à 16","notes":"Dialogue entre Bilāl et Hāshim. Exercices sur لَيْسَ et إِنَّ avec l'attribut en tête."},{"id":3,"title":"Leçon 3","pages":"Pages 17 à 22","notes":"Dialogue entre Aḥmad et ʿAlī. Comparatif et superlatif, لَكِنَّ, كَأَنَّ, nombres 11 à 20 et ordinaux."},{"id":4,"title":"Leçon 4","pages":"Pages 23 à 25","notes":"Dialogue entre Yūsuf et Ibrāhīm. Le passé (ذَهَبَ / رَجَعَ), مَا pour nier le passé, لِأَنَّ, نَعَمْ ou بَلَى."},{"id":5,"title":"Leçon 5","pages":"Pages 26 à 30","notes":"Dialogue en classe avec le professeur. الْفَاعِل et الْمَفْعُول بِهِ, accord du verbe avant le sujet, pronoms compléments ـهُ / ـهَا."}],"fiches":[{"id":1,"title":"إِنَّ + pronoms","kind":"grammaire","source":"Exercice 3 · page 8","lessonId":1,"summary":"إِنَّ (« certes, en vérité ») se colle au pronom qui le suit.","body":"إِنَّ + هُوَ = إِنَّهُ — lui, il\nإِنَّ + هِيَ = إِنَّهَا — elle\nإِنَّ + أَنْتَ = إِنَّكَ — toi (masculin)\nإِنَّ + أَنْتِ = إِنَّكِ — toi (féminin)\nإِنَّ + أَنَا = إِنِّي / إِنَّنِي — moi, je\nإِنَّ + هُمْ = إِنَّهُمْ — eux\nإِنَّ + هُنَّ = إِنَّهُنَّ — elles\nإِنَّ + أَنْتُمْ = إِنَّكُمْ — vous (masculin)\nإِنَّ + أَنْتُنَّ = إِنَّكُنَّ — vous (féminin)\nإِنَّ + نَحْنُ = إِنَّا / إِنَّنَا — nous\n\nLe pronom prend la forme du pronom suffixe (celui qu'on attache aux noms et aux verbes) : ـهُ، ـهَا، ـكَ، ـكِ، ـي، ـهُمْ، ـهُنَّ، ـكُمْ، ـكُنَّ، ـنَا.\nإِنَّ renforce l'affirmation : « certes, en vérité, vraiment ». En français, on le traduit souvent par rien, ou par « c'est que… ».","examples":"إِنِّي مِنَ الْهِنْدِ || Je suis (certes) d'Inde.\nإِنَّهُ مِنْ بَاكِسْتَانَ || Il est du Pakistan.\nإِنَّهَا رَخِيصَةٌ جِدًّا || Elle est très bon marché. (la montre)\nإِنَّكَ طَالِبٌ ذَكِيٌّ وَمُجْتَهِدٌ || Tu es un étudiant intelligent et studieux.\nإِنَّهُمْ تُجَّارٌ || Ce sont des commerçants.\nإِنَّهُنَّ مُدَرِّسَاتٌ بِالْمَدْرَسَةِ الثَّانَوِيَّةِ || Elles sont enseignantes au lycée."},{"id":2,"title":"إِنَّ devant une phrase nominale","kind":"grammaire","source":"Exercices 4 à 6 · page 9","lessonId":1,"summary":"إِنَّ met le sujet à l'accusatif ; l'attribut reste au nominatif.","body":"Dans une phrase nominale simple, le sujet (الْمُبْتَدَأ) et l'attribut (الْخَبَر) sont tous deux au nominatif (ـُ / ـٌ).\nQuand on ajoute إِنَّ au début :\n• le sujet devient اِسْم إِنَّ et passe à l'accusatif : ـَ / ـًا (fatha ou tanwîn -an) ;\n• l'attribut devient خَبَر إِنَّ et reste au nominatif.\n\nAttention au nom propre sans article : حَامِدٌ → إِنَّ حَامِدًا (tanwîn -an écrit avec un alif).\nAvec un pronom sujet, on utilise la forme collée : هُوَ تَاجِرٌ → إِنَّهُ تَاجِرٌ ; أَنَا طَالِبٌ → إِنِّي طَالِبٌ.","examples":"الْمُدَرِّسُ جَدِيدٌ ← إِنَّ الْمُدَرِّسَ جَدِيدٌ || Le professeur est nouveau.\nفَاطِمَةُ طَبِيبَةٌ ← إِنَّ فَاطِمَةَ طَبِيبَةٌ || Fatima est médecin.\nحَامِدٌ مُتَزَوِّجٌ ← إِنَّ حَامِدًا مُتَزَوِّجٌ || Hamid est marié.\nالسَّيَّارَةُ جَمِيلَةٌ ← إِنَّ السَّيَّارَةَ جَمِيلَةٌ || La voiture est belle.\nالدَّرْسُ صَعْبٌ ← إِنَّ الدَّرْسَ صَعْبٌ || La leçon est difficile.\nاللُّغَةُ الْعَرَبِيَّةُ سَهْلَةٌ ← إِنَّ اللُّغَةَ الْعَرَبِيَّةَ سَهْلَةٌ || La langue arabe est facile.\nالْمَاءُ بَارِدٌ ← إِنَّ الْمَاءَ بَارِدٌ || L'eau est froide.\nهُوَ تَاجِرٌ ← إِنَّهُ تَاجِرٌ || Il est commerçant."},{"id":3,"title":"Questions avec أَ… أَمْ","kind":"grammaire","source":"Exercice 7 · pages 9-10","lessonId":1,"summary":"أَ + premier choix + أَمْ + second choix + ؟ = « Est-ce… ou… ? »","body":"Pour proposer un choix entre deux possibilités, la question commence par la particule أَ collée au premier choix, et أَمْ introduit le second choix.\nSchéma : أَ + choix 1 + أَمْ + choix 2 + ؟\n\nLa réponse donne simplement le bon choix, sans répéter toute la phrase : إِنِّي مِنَ الْهِنْدِ.\nSans أَمْ, أَ seul pose une question fermée (réponse oui / non) : أَطُلَّابٌ هُمْ؟ — « Sont-ils étudiants ? » Réponse : لَا، إِنَّهُمْ تُجَّارٌ.","examples":"أَمِنَ الْهِنْدِ أَنْتَ أَمْ مِنْ بَاكِسْتَانَ؟ || Es-tu d'Inde ou du Pakistan ?\nأَطَبِيبٌ أَنْتَ أَمْ مُهَنْدِسٌ؟ || Es-tu médecin ou ingénieur ?\nأَغَالِيَةٌ هِيَ أَمْ رَخِيصَةٌ؟ || Est-elle chère ou bon marché ? (la montre)\nأَطُلَّابٌ هُمْ؟ || Sont-ils étudiants ?\nأَطَالِبَاتٌ هُنَّ؟ || Sont-elles étudiantes ?\nأَفِي الْهِنْدِ هُنَّ الْآنَ؟ || Sont-elles en Inde maintenant ?"},{"id":4,"title":"ذُو / ذَات / ذَوُو / ذَوَات","kind":"grammaire","source":"Exercices 8 et 9 · page 10","lessonId":1,"summary":"« Possesseur de, qui a » : ذُو s'accorde, le nom suivant est au génitif.","body":"ذُو signifie « possesseur de, doté de, qui a ». Il s'accorde avec la personne ou la chose décrite :\n• masculin singulier : ذُو\n• féminin singulier : ذَات\n• masculin pluriel : ذَوُو\n• féminin pluriel : ذَوَات\n\nLe nom qui suit ذُو est toujours au génitif (ـِ / ـٍ), comme dans un complément du nom.\nDans le dialogue : وَذُو خُلُقٍ = « et de bon caractère » (à propos de Hāshim).","examples":"مُدِيرُنَا ذُو قَامَةٍ طَوِيلَةٍ || Notre directeur est de grande taille.\nهَذَا الدَّفْتَرُ ذُو وَرَقٍ مُسَطَّرٍ || Ce cahier a des feuilles lignées.\nأَحْمَدُ طَالِبٌ ذُو عِلْمٍ وَخُلُقٍ || Ahmad est un étudiant de savoir et de bon caractère.\nهَذَا الْقَمِيصُ ذُو كُمٍّ قَصِيرٍ، وَذَاكَ ذُو كُمٍّ طَوِيلٍ || Cette chemise a des manches courtes, et celle-là des manches longues.\nالْمَسْجِدُ الَّذِي فِي حَيِّنَا ذُو مَنَارَةٍ وَاحِدَةٍ || La mosquée de notre quartier a un seul minaret.\nهَذَا الطَّالِبُ ذُو خُلُقٍ ← هَؤُلَاءِ الطُّلَّابُ ذَوُو خُلُقٍ || Cet étudiant a du caractère → Ces étudiants ont du caractère.\nهَذِهِ الطَّالِبَةُ ذَاتُ خُلُقٍ ← هَؤُلَاءِ الطَّالِبَاتُ ذَوَاتُ خُلُقٍ || Cette étudiante a du caractère → Ces étudiantes ont du caractère.\nهَذَا الرَّجُلُ ذُو مَالٍ كَثِيرٍ || Cet homme a beaucoup d'argent."},{"id":5,"title":"لَعَلَّ","kind":"grammaire","source":"Exercice 10 · page 11","lessonId":1,"summary":"Sœur de إِنَّ : même construction, sens « peut-être, j'espère que ».","body":"لَعَلَّ fait partie des « sœurs de إِنَّ » (أَخَوَات إِنَّ) : elle se construit exactement comme إِنَّ.\n• sujet à l'accusatif, ou pronom collé : لَعَلَّهُ، لَعَلِّي، لَعَلَّكَ…\n• attribut au nominatif.\n\nSens : « peut-être », et souvent « j'espère que ». Dans le dialogue, le professeur dit à Hāshim : لَعَلَّكَ بِخَيْرٍ — « J'espère que tu vas bien ».","examples":"لَعَلَّكَ بِخَيْرٍ || J'espère que tu vas bien.\nهُوَ بِخَيْرٍ ← لَعَلَّهُ بِخَيْرٍ || Il va bien → J'espère qu'il va bien.\nأَنَا نَاجِحٌ ← لَعَلِّي نَاجِحٌ || Je réussis → J'espère que je réussirai.\nالِاخْتِبَارُ سَهْلٌ ← لَعَلَّ الِاخْتِبَارَ سَهْلٌ || L'examen est facile → J'espère que l'examen est facile.\nالْمُدِيرُ فِي غُرْفَتِهِ ← لَعَلَّ الْمُدِيرَ فِي غُرْفَتِهِ || Le directeur est dans son bureau → Peut-être le directeur est-il dans son bureau."},{"id":6,"title":"غَالٍ / غَالِيَة","kind":"grammaire","source":"Exercice 11 · page 11","lessonId":1,"summary":"Adjectif défectueux : masculin غَالٍ (origine غَالِي), féminin غَالِيَة.","body":"« Cher » se dit غَالٍ au masculin et غَالِيَة au féminin.\nLe masculin est un nom défectueux (اِسْم مَنْقُوص) : sa forme d'origine est غَالِي, mais le ي final tombe au nominatif et au génitif indéfinis, d'où غَالٍ.\nLe féminin غَالِيَةٌ est régulier.\nSon contraire : رَخِيص / رَخِيصَة = bon marché.","examples":"هَذَا الْقَلَمُ غَالٍ || Ce stylo est cher. (أَصْلُهُ : غَالِي)\nهَذِهِ السَّاعَةُ غَالِيَةٌ || Cette montre est chère.\nالْكُتُبُ الْعَرَبِيَّةُ غَالِيَةٌ فِي بَلَدِنَا || Les livres arabes sont chers dans notre pays.\nهَذَا الْكِتَابُ رَخِيصٌ وَذَاكَ غَالٍ || Ce livre-ci est bon marché et celui-là est cher.\nهَذَا الْمُعْجَمُ بِمَائَةِ رِيَالٍ، هُوَ غَالٍ || Ce dictionnaire coûte cent riyals, il est cher.\nهَذِهِ الْحَقِيبَةُ غَالِيَةٌ || Ce sac est cher."},{"id":7,"title":"مَائَة et أَلْف","kind":"autre","source":"Exercice 12 · pages 11-12","lessonId":1,"summary":"100 et 1000 : le nom compté se met au génitif singulier.","body":"١٠٠ = مَائَة (cent) ; ١٠٠٠ = أَلْف (mille).\nLe nom compté après مَائَة ou أَلْف est au génitif singulier, masculin comme féminin :\n• مَائَةُ رَجُلٍ = cent hommes ; مَائَةُ امْرَأَةٍ = cent femmes\n• أَلْفُ رَجُلٍ = mille hommes ; أَلْفُ امْرَأَةٍ = mille femmes\n\nPour un prix, on utilise بِـ + le nombre au génitif : بِمَائَةِ رُوبِيَّةٍ = pour cent roupies.","examples":"هَذَا التِّلْفَازُ بِأَلْفِ رِيَالٍ || Cette télévision coûte mille riyals.\nعِنْدِي أَلْفُ دُولَارٍ || J'ai mille dollars.\nفِي هَذَا الْكِتَابِ مَائَةُ صَفْحَةٍ || Il y a cent pages dans ce livre.\nإِنَّهَا بِمَائَةِ رُوبِيَّةٍ فَقَطْ || Elle ne coûte que cent roupies. (la montre)\nفِي الْفَصْلِ مَائَةُ طَالِبٍ وَأَلْفُ طَالِبَةٍ || Dans la classe, il y a cent étudiants et mille étudiantes."},{"id":8,"title":"Mots interrogatifs de la leçon","kind":"vocabulaire","source":"Dialogue p.7 · exercice 1 p.8","lessonId":1,"summary":"كَيْفَ، كَمْ، أَيْنَ، مِنْ أَيْنَ، بِكَمْ : poser les questions de la leçon.","body":"• كَيْفَ = comment ? → كَيْفَ حَالُكَ؟ Comment vas-tu ?\n• كَمْ = combien ? (suivi de l'accusatif singulier) → كَمْ أَخًا لَكَ؟ Combien de frères as-tu ?\n• أَيْنَ = où ? → أَيْنَ أَخَوَاتُهُ؟ Où sont ses sœurs ?\n• مِنْ أَيْنَ = d'où ? → مِنْ أَيْنَ هَاشِمٌ؟ D'où vient Hāshim ?\n• بِكَمْ = à quel prix, combien coûte ? → بِكَمْ سَاعَتُهُ؟ Combien coûte sa montre ?\n• أَ…؟ = est-ce que… ? (question fermée, voir la fiche « Questions avec أَ… أَمْ »)\n\nPour dire « j'ai » (possession) : لِي + la chose, ou عِنْدِي : لِي ثَلَاثَةُ إِخْوَةٍ = J'ai trois frères ; عِنْدِي أَلْفُ دُولَارٍ = J'ai mille dollars.","examples":"كَيْفَ حَالُكَ يَا أُسْتَاذُ؟ || Comment vas-tu, professeur ?\nمِنْ أَيْنَ سَاعَتُهُ؟ || D'où vient sa montre ?\nكَمْ أُخْتًا لَهُ؟ || Combien de sœurs a-t-il ?\nلِي أَرْبَعُ أَخَوَاتٍ || J'ai quatre sœurs.\nأَيْنَ أَخَوَاتُهُ؟ || Où sont ses sœurs ?"},{"id":9,"title":"لَيْسَ : la négation","kind":"grammaire","source":"Exercices 3 à 7 · pages 14-16","lessonId":2,"summary":"لَيْسَ nie une phrase nominale : sujet au nominatif, attribut à l'accusatif ou avec بِـ.","body":"لَيْسَ (« ne pas être ») se place devant une phrase nominale pour la nier.\n• le sujet reste au nominatif ;\n• l'attribut passe à l'accusatif, ou prend بِـ + génitif (très fréquent dans le livre).\n\nConjugaison vue dans la leçon :\nلَيْسَ (il n'est pas) · لَيْسَتْ (elle n'est pas) · لَسْتُ (je ne suis pas) · لَسْتَ (tu, masculin) · لَسْتِ (tu, féminin) · لَسْتُمْ (vous, masculin) · لَسْتُنَّ (vous, féminin) · لَيْسُوا (ils ne sont pas) · لَسْنَ (elles ne sont pas) · لَسْنَا (nous ne sommes pas).\n\nPour répondre « non » à une question, on reprend لَيْسَ conjugué : أَمُدَرِّسٌ أَنْتَ؟ → لَا، لَسْتُ بِمُدَرِّسٍ.\nAvec un complément de lieu ou مِنْ, l'attribut ne change pas : لَيْسَتْ مِنَ الْعِرَاقِ، لَيْسُوا فِي الْفُصُولِ.","examples":"هُوَ تَاجِرٌ ← هُوَ لَيْسَ بِتَاجِرٍ || Il est commerçant → Il n'est pas commerçant.\nأَنَا غَنِيٌّ ← لَسْتُ بِغَنِيٍّ || Je suis riche → Je ne suis pas riche.\nهِيَ مِنَ الْعِرَاقِ ← لَيْسَتْ مِنَ الْعِرَاقِ || Elle est d'Irak → Elle n'est pas d'Irak.\nالْمُدَرِّسُونَ فِي الْفُصُولِ ← لَيْسُوا فِي الْفُصُولِ || Les professeurs sont dans les classes → Ils n'y sont pas.\nأَنْتُنَّ طَالِبَاتٌ جُدُدٌ ← لَسْتُنَّ بِطَالِبَاتٍ جُدُدٍ || Vous êtes de nouvelles étudiantes → Vous n'êtes pas de nouvelles étudiantes.\nأَمُدَرِّسٌ أَنْتَ؟ ← لَا، لَسْتُ بِمُدَرِّسٍ || Es-tu professeur ? → Non, je ne suis pas professeur.\nهُمْ لَيْسُوا بِطُلَّابٍ || Ce ne sont pas des étudiants.\nهُنَّ لَسْنَ بِمُتَزَوِّجَاتٍ || Elles ne sont pas mariées."},{"id":10,"title":"إِنَّ avec l'attribut en tête","kind":"grammaire","source":"Exercice 8 · page 16","lessonId":2,"summary":"Quand l'attribut est un lieu ou لِـ + pronom, il passe avant le sujet, qui reste à l'accusatif.","body":"Quand l'attribut (الْخَبَر) est un complément de lieu (فِي…) ou لِـ + pronom (لِي، لَكَ، لَنَا…), il se place avant le sujet.\nAvec إِنَّ, le sujet reste à l'accusatif, même placé après l'attribut.\n\nLe livre donne l'origine : لِي ثَلَاثُ أَخَوَاتٍ → إِنَّ لِي ثَلَاثَ أَخَوَاتٍ (أَصْلُهُ : إِنَّ ثَلَاثَ أَخَوَاتٍ لِي).\nAttention à l'accord de l'adjectif qui suit le sujet : أَنْهَارًا كَثِيرَةً، مُدَرِّسًا جَيِّدًا.","examples":"لِي ثَلَاثُ أَخَوَاتٍ ← إِنَّ لِي ثَلَاثَ أَخَوَاتٍ || J'ai trois sœurs.\nفِي الْفَصْلِ خَمْسَةُ طُلَّابٍ جُدُدٍ ← إِنَّ فِي الْفَصْلِ خَمْسَةَ طُلَّابٍ جُدُدٍ || Il y a cinq nouveaux étudiants dans la classe.\nلَنَا مُدَرِّسٌ جَيِّدٌ ← إِنَّ لَنَا مُدَرِّسًا جَيِّدًا || Nous avons un bon professeur.\nفِي جَيْبِي مِائَةُ رِيَالٍ ← إِنَّ فِي جَيْبِي مِائَةَ رِيَالٍ || J'ai cent riyals dans la poche.\nفِي الْهِنْدِ أَنْهَارٌ كَثِيرَةٌ ← إِنَّ فِي الْهِنْدِ أَنْهَارًا كَثِيرَةً || Il y a beaucoup de fleuves en Inde.\nلَكَ بَرْقِيَّةٌ فِي مَكْتَبِ الْبَرِيدِ ← إِنَّ لَكَ بَرْقِيَّةً فِي مَكْتَبِ الْبَرِيدِ || Tu as un télégramme au bureau de poste."},{"id":11,"title":"Expressions du dialogue (leçon 2)","kind":"vocabulaire","source":"Dialogue · page 13","lessonId":2,"summary":"Accueillir quelqu'un, se présenter, dire d'où l'on vient.","body":"• أَهْلًا وَسَهْلًا وَمَرْحَبًا بِكَ = bienvenue (à toi)\n• أَنَا مَسْرُورٌ بِلِقَائِكَ = je suis heureux de te rencontrer\n• مَا اسْمُكَ؟ = comment t'appelles-tu ? → اِسْمِي بِـلَالٌ = je m'appelle Bilāl\n• أَنَا مُهَنْدِسٌ جَدِيدٌ = je suis un nouvel ingénieur\n• أَنَا مِنَ الْوِلَايَاتِ الْمُتَّحِدَةِ = je suis des États-Unis\n• أَمُسْلِمٌ أَنْتَ؟ = es-tu musulman ?\n• نَعَمْ، وَالْحَمْدُ لِلَّه = oui, et louange à Allah\n• أَلَكَ أُخْتٌ؟ = as-tu une sœur ? → لَا، لَيْسَ لِي أُخْتٌ، لِي ثَلَاثَةُ إِخْوَةٍ = non, je n'ai pas de sœur, j'ai trois frères","examples":"أَهْلًا وَسَهْلًا وَمَرْحَبًا بِكَ يَا أَخِي || Bienvenue, mon frère.\nأَنَا مَسْرُورٌ بِلِقَائِكَ || Je suis heureux de te rencontrer.\nمَا اسْمُكَ؟ اِسْمِي هَاشِمٌ || Comment t'appelles-tu ? Je m'appelle Hāshim.\nأَنَا مِنَ الْوِلَايَاتِ الْمُتَّحِدَةِ || Je suis des États-Unis.\nأَلَكَ إِخْوَةٌ؟ لَا، لَيْسَ لِي إِخْوَةٌ || As-tu des frères ? Non, je n'ai pas de frères."},{"id":12,"title":"اسْمُ التَّفْضِيل : le comparatif","kind":"grammaire","source":"Exercices 3 et 4 · pages 18-19","lessonId":3,"summary":"Forme أَفْعَل + مِنْ = « plus… que ».","body":"Le comparatif (اسْمُ التَّفْضِيل) se forme sur le schéma أَفْعَل, suivi de مِنْ + le second terme de la comparaison.\nIl ne s'accorde pas : même forme au masculin et au féminin.\n\nFormes de la leçon :\nطَوِيل → أَطْوَل · كَبِير → أَكْبَر · صَغِير → أَصْغَر · جَمِيل → أَجْمَل · حَسَن → أَحْسَن · سَهْل → أَسْهَل · بَعِيد → أَبْعَد · قَرِيب → أَقْرَب · رَخِيص → أَرْخَص · نَظِيف → أَنْظَف · وَاسِع → أَوْسَع · كَثِير → أَكْثَر\n\nPréciser le point de vue : أَكْبَرُ مِنِّي سِنًّا = plus âgé que moi (littéralement « en âge », accusatif).\nAvec عَنْ pour « loin de » : بَيْتِي أَبْعَدُ عَنِ الْمَدْرَسَةِ مِنْ بَيْتِكَ.","examples":"هَاشِمٌ طَوِيلٌ، وَحَامِدٌ أَطْوَلُ مِنْهُ || Hāshim est grand, et Ḥāmid est plus grand que lui.\nآمِنَةُ صَغِيرَةٌ، وَزَيْنَبُ أَصْغَرُ مِنْهَا || Āmina est petite, et Zaynab est plus petite qu'elle.\nهَذَا الْكِتَابُ أَسْهَلُ مِنْ ذَاكَ || Ce livre-ci est plus facile que celui-là.\nهَذِهِ السَّيَّارَةُ أَجْمَلُ مِنْ تِلْكَ || Cette voiture-ci est plus belle que celle-là.\nحَمْزَةُ أَكْبَرُ مِنِّي سِنًّا || Ḥamza est plus âgé que moi.\nهَؤُلَاءِ الطُّلَّابُ أَحْسَنُ مِنْ أُولَئِكَ || Ces étudiants-ci sont meilleurs que ceux-là.\nبَيْتِي أَبْعَدُ عَنِ الْمَدْرَسَةِ مِنْ بَيْتِكَ || Ma maison est plus loin de l'école que la tienne.\nخَطِّي أَحْسَنُ مِنْ خَطِّكَ || Mon écriture est meilleure que la tienne.\nالشَّمْسُ أَبْعَدُ مِنَ الْقَمَرِ || Le soleil est plus loin que la lune."},{"id":13,"title":"اسْمُ التَّفْضِيل : le superlatif","kind":"grammaire","source":"Exercice 5 · pages 19-20","lessonId":3,"summary":"أَفْعَل + nom au génitif = « le plus… ».","body":"Le superlatif utilise la même forme أَفْعَل, suivie directement du nom au génitif singulier (complément du nom).\nSchéma : أَفْعَل + nom au génitif + فِي… = le plus… de/dans…\n\nTransformation de l'exercice : مُحَمَّدٌ طَالِبٌ حَسَنٌ → مُحَمَّدٌ أَحْسَنُ طَالِبٍ فِي الْفَصْلِ.\nLe nom au génitif s'accorde en genre avec la personne : أَصْغَرُ طَالِبَةٍ (féminin), أَحْسَنُ طَالِبٍ (masculin).","examples":"مُحَمَّدٌ أَحْسَنُ طَالِبٍ فِي الْفَصْلِ || Muḥammad est le meilleur étudiant de la classe.\nهَذَا أَجْمَلُ بَيْتٍ فِي الشَّارِعِ || C'est la plus belle maison de la rue.\nآمِنَةُ أَصْغَرُ طَالِبَةٍ فِي الْمَدْرَسَةِ || Āmina est la plus jeune étudiante de l'école.\nأَطْوَلُ طَالِبٍ فِي فَصْلِنَا إِبْرَاهِيمُ || Le plus grand étudiant de notre classe est Ibrāhīm.\nالدُّكْتُورُ زَكَرِيَّا أَشْهَرُ طَبِيبٍ فِي بَلَدِنَا || Le docteur Zakariyyā est le médecin le plus célèbre de notre pays.\nالْأَزْهَرُ أَقْدَمُ جَامِعَةٍ فِي الْعَالَمِ || Al-Azhar est la plus ancienne université du monde."},{"id":14,"title":"لَكِنَّ : mais","kind":"grammaire","source":"Exercice 6 · page 20","lessonId":3,"summary":"Sœur de إِنَّ : même construction, sens « mais ».","body":"لَكِنَّ fait partie des « sœurs de إِنَّ » : elle relie deux phrases en marquant l'opposition (« mais »).\n• le sujet qui la suit passe à l'accusatif, ou prend la forme du pronom collé : لَكِنَّهُ، لَكِنِّي…\n• l'attribut reste au nominatif.","examples":"الطُّلَّابُ كَثِيرٌ، لَكِنَّ الْفَصْلَ صَغِيرٌ || Les étudiants sont nombreux, mais la classe est petite.\nحَامِدٌ مُجْتَهِدٌ، لَكِنَّ صَدِيقَهُ كَسْلَانُ || Ḥāmid est studieux, mais son ami est paresseux.\nمُحَمَّدٌ طَوِيلٌ، لَكِنَّ حَامِدًا قَصِيرٌ || Muḥammad est grand, mais Ḥāmid est petit.\nهَذَا الدَّرْسُ طَوِيلٌ، لَكِنَّهُ سَهْلٌ || Cette leçon est longue, mais elle est facile.\nأَخِي مُتَزَوِّجٌ، لَكِنِّي عَزَبٌ || Mon frère est marié, mais moi je suis célibataire.\nإِبْرَاهِيمُ فَقِيرٌ، لَكِنَّ عَمَّهُ غَنِيٌّ جِدًّا || Ibrāhīm est pauvre, mais son oncle est très riche."},{"id":15,"title":"كَأَنَّ : comme si, on dirait","kind":"grammaire","source":"Exercice 7 · page 20","lessonId":3,"summary":"Sœur de إِنَّ : « comme si, on dirait que ».","body":"كَأَنَّ fait partie des « sœurs de إِنَّ » : même construction (sujet à l'accusatif ou pronom collé, attribut au nominatif).\nSens : « comme si, on dirait que, il semble que ».\nDans le dialogue : كَأَنَّهُ أَخُوكَ = « On dirait ton frère ».","examples":"مَنْ هَذَا الْفَتَى؟ كَأَنَّهُ أَخُوكَ || Qui est ce jeune homme ? On dirait ton frère.\nمَنْ هَذِهِ الطِّفْلَةُ؟ كَأَنَّهَا أُخْتُكَ || Qui est cette petite fille ? On dirait ta sœur.\nهُوَ زَمِيلُكَ ← كَأَنَّهُ زَمِيلُكَ || C'est ton camarade → On dirait ton camarade.\nهِيَ طَيِّبَةٌ ← كَأَنَّهَا طَيِّبَةٌ || Elle est gentille → On dirait qu'elle est gentille.\nهُمْ طُلَّابٌ ← كَأَنَّهُمْ طُلَّابٌ || Ce sont des étudiants → On dirait des étudiants.\nإِنَّهُ مَرِيضٌ ← كَأَنَّهُ مَرِيضٌ || Il est malade → On dirait qu'il est malade.\nأَنْتِ أُخْتُ مَرْيَمَ ← كَأَنَّكِ أُخْتُ مَرْيَمَ || Tu es la sœur de Maryam → On dirait que tu es la sœur de Maryam."},{"id":16,"title":"Les nombres 11 à 20","kind":"autre","source":"Exercices 8 et 9 · page 21","lessonId":3,"summary":"De أَحَدَ عَشَرَ (11) à عِشْرُونَ (20) ; nom compté à l'accusatif singulier.","body":"١١ أَحَدَ عَشَرَ · ١٢ اثْنَا عَشَرَ · ١٣ ثَلَاثَةَ عَشَرَ · ١٤ أَرْبَعَةَ عَشَرَ · ١٥ خَمْسَةَ عَشَرَ\n١٦ سِتَّةَ عَشَرَ · ١٧ سَبْعَةَ عَشَرَ · ١٨ ثَمَانِيَةَ عَشَرَ · ١٩ تِسْعَةَ عَشَرَ · ٢٠ عِشْرُونَ\n\nLe nom compté après ces nombres est à l'accusatif singulier : طَالِبًا، كِتَابًا، شَهْرًا.\nQuestion : كَمْ طَالِبًا فِي فَصْلِكُمْ؟ = Combien d'étudiants y a-t-il dans votre classe ?","examples":"فِي الْفَصْلِ تِسْعَةَ عَشَرَ طَالِبًا || Il y a dix-neuf étudiants dans la classe.\nعِنْدِي خَمْسَةَ عَشَرَ كِتَابًا || J'ai quinze livres.\nرَأَى يُوسُفُ فِي الْمَنَامِ أَحَدَ عَشَرَ كَوْكَبًا || Yūsuf a vu en rêve onze astres.\nفِي السَّنَةِ اثْنَا عَشَرَ شَهْرًا || Il y a douze mois dans l'année.\nكَمْ طَالِبًا فِي فَصْلِكُمْ؟ فِي فَصْلِنَا أَرْبَعَةَ عَشَرَ طَالِبًا || Combien d'étudiants dans votre classe ? Dans la nôtre, quatorze.\nفِي هَذَا الْكِتَابِ عِشْرُونَ دَرْسًا || Il y a vingt leçons dans ce livre."},{"id":17,"title":"Les nombres ordinaux 1 à 10","kind":"autre","source":"Exercices 10 et 11 · pages 21-22","lessonId":3,"summary":"الْأَوَّل (1er, fém. الْأُولَى), الثَّانِي, الثَّالِث… الْعَاشِر.","body":"١ الْأَوَّل (féminin : الْأُولَى) · ٢ الثَّانِي · ٣ الثَّالِث · ٤ الرَّابِع · ٥ الْخَامِس\n٦ السَّادِس · ٧ السَّابِع · ٨ الثَّامِن · ٩ التَّاسِع · ١٠ الْعَاشِر\n\nL'ordinal se place après le nom, comme un adjectif : il prend l'article et s'accorde en genre et en cas.\nالدَّرْسُ الْأَوَّلُ، الدَّرْسُ الثَّانِي، الدَّرْسُ الثَّالِثُ…\nAttention : le féminin de « premier » est الْأُولَى, pas الْأَوَّلَة : الطَّالِبَةُ الْأُولَى.","examples":"الدَّرْسُ الْأَوَّلُ || La première leçon.\nالدَّرْسُ الثَّانِي || La deuxième leçon.\nالدَّرْسُ الثَّالِثُ || La troisième leçon.\nالطَّالِبُ الْأَوَّلُ وَالطَّالِبَةُ الْأُولَى || Le premier étudiant et la première étudiante.\nأَنَا فِي الْمَهْجَعِ الْخَامِسِ || Je suis dans le cinquième dortoir.\nأَنَا فِي الْمَهْجَعِ الثَّامِنِ || Je suis dans le huitième dortoir."},{"id":18,"title":"أَلَيْسَ كَذَلِكَ؟ / بَلَى et أَيُّهُمَا","kind":"grammaire","source":"Exercices 12 et 13 · page 22","lessonId":3,"summary":"« N'est-ce pas ? » se répond par بَلَى ; أَيُّهُمَا = lequel des deux ?","body":"أَلَيْسَ كَذَلِكَ؟ = « N'est-ce pas ? » (littéralement : n'est-il pas ainsi ?).\nOn répond affirmativement par بَلَى (« si, bien sûr »), car la question est formulée avec une négation.\n\nأَيُّهُمَا = lequel des deux ? Il se combine avec le comparatif : أَيُّهُمَا أَطْوَلُ؟ = Lequel des deux est le plus grand ?\nLe duel apparaît dans les exemples : هَذَانِ طَالِبَانِ (ces deux étudiants), هَذَانِ كِتَابَانِ (ces deux livres).","examples":"هُوَ طَوِيلٌ جِدًّا، أَلَيْسَ كَذَلِكَ؟ بَلَى || Il est très grand, n'est-ce pas ? Si, bien sûr.\nأَنْتَ مِنَ الْهِنْدِ، أَلَيْسَ كَذَلِكَ؟ || Tu es d'Inde, n'est-ce pas ?\nأَنْتَ مَرِيضٌ، أَلَيْسَ كَذَلِكَ؟ || Tu es malade, n'est-ce pas ?\nهَذَانِ طَالِبَانِ، أَيُّهُمَا أَطْوَلُ؟ || Voici deux étudiants, lequel des deux est le plus grand ?\nهَذَانِ كِتَابَانِ، أَيُّهُمَا أَجْمَلُ؟ || Voici deux livres, lequel des deux est le plus beau ?\nأَيُّهُمَا أَحْسَنُ؟ || Lequel des deux est le meilleur ?"},{"id":19,"title":"Le passé (الْمَاضِي) : ذَهَبَ et رَجَعَ","kind":"grammaire","source":"Exercices 3 et 4 · page 24","lessonId":4,"summary":"Conjuguer un verbe au passé : les terminaisons selon la personne.","body":"Au passé (الْمَاضِي), on ajoute des terminaisons à la base du verbe. Avec ذَهَبَ (aller) :\n• ذَهَبَ = il est allé · ذَهَبَتْ = elle est allée\n• ذَهَبُوا = ils sont allés · ذَهَبْنَ = elles sont allées\n• ذَهَبْتَ = tu es allé (masculin) · ذَهَبْتِ = tu es allée (féminin)\n• ذَهَبْتُ = je suis allé(e)\n• ذَهَبْتُمْ = vous êtes allés (masculin) · ذَهَبْتُنَّ = vous êtes allées (féminin)\n• ذَهَبْنَا = nous sommes allé(e)s\n\nMême modèle pour رَجَعَ (revenir) : رَجَعَ، رَجَعَتْ، رَجَعُوا، رَجَعْنَ، رَجَعْتَ، رَجَعْتِ، رَجَعْتُ، رَجَعْتُمْ، رَجَعْتُنَّ، رَجَعْنَا.\nAttention : ذَهَبُوا s'écrit avec un alif final muet après le و.\nDans le dialogue : ذَهَبَ أَبُوهُ إِلَى السُّوقِ، ذَهَبَتْ أُمُّهُ إِلَى خَالَتِهِ زَيْنَبَ، ذَهَبَ إِخْوَتُهُ إِلَى الْمَدْرَسَةِ، وَأَخَوَاتُهُ ذَهَبْنَ إِلَى الْمَدْرَسَةِ.","examples":"ذَهَبَ أَبِي إِلَى السُّوقِ || Mon père est allé au marché.\nذَهَبَتْ أُمِّي إِلَى خَالَتِي زَيْنَبَ || Ma mère est allée chez ma tante Zaynab.\nذَهَبُوا إِلَى الْمَدْرَسَةِ || Ils sont allés à l'école.\nذَهَبْنَ إِلَى الْمَدْرَسَةِ || Elles sont allées à l'école.\nرَجَعْتُ بَعْدَ الْحِصَّةِ الْأُولَى || Je suis revenu après le premier cours.\nالْأَوْلَادُ ذَهَبُوا إِلَى الْمَلْعَبِ || Les garçons sont allés au terrain de sport.\nالطَّالِبَاتُ ذَهَبْنَ إِلَى الْمَدْرَسَةِ || Les étudiantes sont allées à l'école.\nأَيْنَ ذَهَبْتَ أَنْتَ؟ || Où es-tu allé, toi ?"},{"id":20,"title":"مَا : nier le passé","kind":"grammaire","source":"Exercice 5 · page 25","lessonId":4,"summary":"مَا + verbe au passé = « ne… pas ».","body":"Pour nier un verbe au passé, on place مَا juste devant le verbe, sans changer sa conjugaison.\nSchéma : مَا + verbe au passé = ne… pas.\n\nPour répondre « non » à une question au passé, on reprend مَا + le verbe conjugué à la bonne personne.\nNe pas confondre avec لَيْسَ, qui nie une phrase nominale (leçon 2).","examples":"أَذَهَبْتَ إِلَى الْمَدْرَسَةِ أَمْسِ؟ ← مَا ذَهَبْتُ || Es-tu allé à l'école hier ? → Je n'y suis pas allé.\nأَرَجَعَ أَبُوكَ مِنْ بَغْدَادَ؟ ← مَا رَجَعَ || Ton père est-il revenu de Bagdad ? → Il n'est pas revenu.\nأَذَهَبَتْ أُخْتُكَ إِلَى الْمُسْتَشْفَى؟ ← مَا ذَهَبَتْ || Ta sœur est-elle allée à l'hôpital ? → Elle n'y est pas allée.\nمَا ذَهَبَ إِبْرَاهِيمُ إِلَى الطَّبِيبِ || Ibrāhīm n'est pas allé chez le médecin. (phrase fausse de l'exercice 2 : il y est allé)"},{"id":21,"title":"لِأَنَّ : parce que","kind":"grammaire","source":"Exercice 6 · page 25","lessonId":4,"summary":"لِ + أَنَّ, sœur de إِنَّ : sujet à l'accusatif ou pronom collé.","body":"لِأَنَّ = لِ + أَنَّ (« parce que »). أَنَّ est une sœur de إِنَّ : elle se construit comme elle.\n• le sujet qui la suit passe à l'accusatif ;\n• ou il prend la forme du pronom collé : لِأَنَّ + هُوَ = لِأَنَّهُ ; لِأَنَّ + هِيَ = لِأَنَّهَا ; لِأَنَّ + أَنْتَ = لِأَنَّكَ ; لِأَنَّ + أَنَا = لِأَنِّي.\n\nElle répond à la question لِمَاذَا؟ (pourquoi ?).","examples":"رَجَعَ حَامِدٌ مِنَ الْمَدْرَسَةِ لِأَنَّهُ مَرِيضٌ || Ḥāmid est rentré de l'école parce qu'il est malade.\nرَجَعَتْ آمِنَةُ مِنَ الْمَدْرَسَةِ لِأَنَّهَا مَرِيضَةٌ || Āmina est rentrée de l'école parce qu'elle est malade.\nرَجَعْتُ مِنَ الْمَدْرَسَةِ لِأَنِّي مَرِيضٌ || Je suis rentré de l'école parce que je suis malade.\nلِمَاذَا رَجَعْتَ؟ رَجَعْتُ لِأَنِّي مَرِيضٌ || Pourquoi es-tu rentré ? Je suis rentré parce que je suis malade."},{"id":22,"title":"نَعَمْ ou بَلَى","kind":"grammaire","source":"Exercice 7 · page 25","lessonId":4,"summary":"Question affirmative → نَعَمْ ; question négative (أَمَا…؟) → بَلَى pour dire « si ».","body":"• Question affirmative (أَذَهَبْتَ…؟) → on répond نَعَمْ (oui).\n• Question négative (أَمَا ذَهَبْتَ…؟ = « N'es-tu pas allé… ? ») → pour dire « si », on répond بَلَى.\n\nC'est le même بَلَى qu'avec أَلَيْسَ كَذَلِكَ؟ (leçon 3) : dès que la question contient une négation, l'affirmation se dit بَلَى.","examples":"أَذَهَبْتَ إِلَى الْمَدْرَسَةِ أَمْسِ؟ نَعَمْ، ذَهَبْتُ || Es-tu allé à l'école hier ? Oui, j'y suis allé.\nأَمَا ذَهَبْتَ إِلَى الْمَدْرَسَةِ أَمْسِ؟ بَلَى، ذَهَبْتُ || N'es-tu pas allé à l'école hier ? Si, j'y suis allé.\nأَمَا ذَهَبْتَ إِلَى الْمَدْرَسَةِ الْيَوْمَ؟ بَلَى، ذَهَبْتُ وَرَجَعْتُ بَعْدَ الْحِصَّةِ الْأُولَى || N'es-tu pas allé à l'école aujourd'hui ? Si, j'y suis allé et je suis rentré après le premier cours."},{"id":23,"title":"Expressions du dialogue (leçon 4)","kind":"vocabulaire","source":"Dialogue · page 23","lessonId":4,"summary":"لَا بَأْسَ, مَتَى؟, لِمَاذَا؟, أَجَلْ : les mots du dialogue entre Yūsuf et Ibrāhīm.","body":"• لَا بَأْسَ = ce n'est rien, pas de mal ; on le dit à quelqu'un de malade : « j'espère que ça va »\n• مَتَى؟ = quand ? → مَتَى رَجَعَ إِبْرَاهِيمُ مِنَ الْمَدْرَسَةِ؟ Quand Ibrāhīm est-il rentré de l'école ?\n• لِمَاذَا؟ = pourquoi ? → لِمَاذَا رَجَعْتَ؟ Pourquoi es-tu rentré ?\n• أَجَلْ = oui, synonyme de نَعَمْ\n• أَهْلًا وَسَهْلًا وَمَرْحَبًا بِكَ يَا خَالِي = bienvenue, mon oncle (maternel)\n• لَعَلَّكَ بِخَيْرٍ = j'espère que tu vas bien (voir la fiche لَعَلَّ de la leçon 1)","examples":"لَا بَأْسَ… أَذَهَبْتَ إِلَى الطَّبِيبِ؟ || Ce n'est rien… Es-tu allé chez le médecin ?\nمَتَى رَجَعَ إِبْرَاهِيمُ مِنَ الْمَدْرَسَةِ؟ || Quand Ibrāhīm est-il rentré de l'école ?\nلِمَاذَا رَجَعْتَ؟ || Pourquoi es-tu rentré ?\nأَجَلْ = نَعَمْ || Oui."},{"id":24,"title":"الْفَاعِل et الْمَفْعُول بِهِ","kind":"grammaire","source":"Exercices 3 à 6 · pages 27-28","lessonId":5,"summary":"Phrase verbale : verbe + sujet au nominatif + complément d'objet à l'accusatif.","body":"Une phrase verbale se compose de trois éléments :\n• الْفِعْل = le verbe ;\n• الْفَاعِل = le sujet, au nominatif (ـُ / ـٌ) ;\n• الْمَفْعُول بِهِ = le complément d'objet direct, à l'accusatif (ـَ / ـًا).\n\nOrdre habituel : verbe + sujet + objet. قَرَأَ الطَّالِبُ الْقُرْآنَ = L'étudiant a lu le Coran.\nLe verbe s'accorde en genre avec le sujet : فَتَحَتْ آمِنَةُ الْبَابَ (féminin, terminaison ـتْ).\nDans l'exercice 4, on souligne le sujet d'un trait et l'objet de deux traits, en vocalisant la fin de chacun.","examples":"قَرَأَ الطَّالِبُ الْقُرْآنَ || L'étudiant a lu le Coran.\nشَرِبَ الضَّيْفُ الْقَهْوَةَ || L'invité a bu le café.\nكَتَبَ الْمُدَرِّسُ الدَّرْسَ || Le professeur a écrit la leçon.\nفَتَحَتْ آمِنَةُ الْبَابَ || Āmina a ouvert la porte.\nكَسَرَ الطِّفْلُ الْقَلَمَ || L'enfant a cassé le stylo.\nغَسَلَتْ آمِنَةُ الْمِنْدِيلَ || Āmina a lavé le mouchoir.\nأَكَلَ أُسَامَةُ الْعِنَبَ وَأَكَلَتْ زَوْجَتُهُ الْمَوْزَ || Usāma a mangé le raisin et son épouse a mangé la banane.\nشَرِبَتِ الْبَقَرَةُ الْمَاءَ || La vache a bu l'eau.\nحَفِظَ حَمْزَةُ الْقُرْآنَ || Ḥamza a mémorisé le Coran.\nسَمِعَ بِلَالٌ الْأَذَانَ وَذَهَبَ إِلَى الْمَسْجِدِ || Bilāl a entendu l'appel à la prière et est allé à la mosquée.\nكَتَبَ الْمُدَرِّسُ الدَّرْسَ عَلَى السَّبُّورَةِ || Le professeur a écrit la leçon au tableau.\nفَتَحَ الْبَقَّالُ الدُّكَّانَ فِي السَّاعَةِ الثَّامِنَةِ || L'épicier a ouvert la boutique à huit heures."},{"id":25,"title":"Le verbe avant le sujet : accord au singulier","kind":"grammaire","source":"Exercices 7 à 9 · page 29","lessonId":5,"summary":"Verbe placé avant un sujet pluriel : il reste au singulier, masculin ou féminin selon le sujet.","body":"Quand le sujet vient avant le verbe, le verbe s'accorde complètement : الطُّلَّابُ ذَهَبُوا (pluriel).\nQuand le verbe vient avant le sujet, il reste au singulier, même si le sujet est pluriel ; seul le genre s'accorde :\n• sujet masculin pluriel → verbe au masculin singulier : ذَهَبَ الطُّلَّابُ ;\n• sujet féminin pluriel → verbe au féminin singulier : ذَهَبَتِ الطَّالِبَاتُ (la kasra évite le choc de deux sukūn).\n\nAvec deux verbes coordonnés, le second reprend l'accord complet : خَرَجَ الطُّلَّابُ وَذَهَبُوا.","examples":"الطُّلَّابُ ذَهَبُوا إِلَى الْمَلْعَبِ ← ذَهَبَ الطُّلَّابُ إِلَى الْمَلْعَبِ || Les étudiants sont allés au terrain de sport.\nالطَّالِبَاتُ ذَهَبْنَ إِلَى الْمَكْتَبَةِ ← ذَهَبَتِ الطَّالِبَاتُ إِلَى الْمَكْتَبَةِ || Les étudiantes sont allées à la bibliothèque.\nالْأَوْلَادُ شَرِبُوا الْقَهْوَةَ ← شَرِبَ الْأَوْلَادُ الْقَهْوَةَ || Les garçons ont bu le café.\nالنَّاسُ سَمِعُوا الْأَذَانَ ← سَمِعَ النَّاسُ الْأَذَانَ || Les gens ont entendu l'appel à la prière.\nالطَّالِبَاتُ دَخَلْنَ الْفَصْلَ ← دَخَلَتِ الطَّالِبَاتُ الْفَصْلَ || Les étudiantes sont entrées dans la classe.\nخَرَجَ الطُّلَّابُ وَذَهَبُوا || Les étudiants sont sortis et sont partis.\nقَرَأَ الطُّلَّابُ وَكَتَبُوا || Les étudiants ont lu et ont écrit.\nأَكَلَ النَّاسُ وَشَرِبُوا || Les gens ont mangé et ont bu."},{"id":26,"title":"Les pronoms compléments ـهُ et ـهَا","kind":"grammaire","source":"Exercice 11 · page 30","lessonId":5,"summary":"Pronom suffixe collé au verbe : ـهُ = le, ـهَا = la.","body":"Pour dire « le » ou « la » (complément d'objet), on colle le pronom suffixe à la fin du verbe :\n• ـهُ = le (masculin) : فَتَحْتُهُ = je l'ai ouvert (la porte, الْبَاب, masculin)\n• ـهَا = la (féminin) : فَتَحْتُهَا = je les ai ouvertes (les fenêtres, النَّوَافِذ, féminin pluriel traité comme féminin singulier)\n\nLe livre décompose : أَنَا فَتَحْتُهُ (فَتَحْتُ + هُ) ; أَنَا فَتَحْتُهَا (فَتَحْتُ + هَا).\nC'est le même pronom suffixe qu'avec إِنَّ (إِنَّهُ، إِنَّهَا) et لِأَنَّ (لِأَنَّهُ، لِأَنَّهَا).","examples":"مَنْ فَتَحَ الْبَابَ؟ أَنَا فَتَحْتُهُ || Qui a ouvert la porte ? C'est moi qui l'ai ouverte.\nمَنْ فَتَحَ النَّوَافِذَ؟ أَنَا فَتَحْتُهَا || Qui a ouvert les fenêtres ? C'est moi qui les ai ouvertes.\nمَنْ كَسَرَ هَذَا الْمَكْتَبَ؟ أَأَنْتَ كَسَرْتَهُ يَا هَاشِمُ؟ لَا، إِنِّي مَا كَسَرْتُهُ || Qui a cassé ce bureau ? Est-ce toi, Hāshim ? Non, je ne l'ai pas cassé.\nأَكَتَبْتَ الْأَجْوِبَةَ يَا فَيْصَلُ؟ لَا، مَا كَتَبْتُهَا || As-tu écrit les réponses, Fayṣal ? Non, je ne les ai pas écrites.\nأَحَفِظْتَ سُورَةَ الْفَجْرِ؟ نَعَمْ، حَفِظْتُهَا || As-tu mémorisé la sourate Al-Fajr ? Oui, je l'ai mémorisée."}],"words":[{"id":1,"arabic":"أَحَبَّ / يُحِبُّ","transliteration":"aḥabba / yuḥibbu","french":"aimer","category":"verbe","lessonId":1,"notes":""},{"id":2,"arabic":"خَرَجَ / يَخْرُجُ","transliteration":"kharaja / yakhruju","french":"sortir","category":"verbe","lessonId":1,"notes":""},{"id":3,"arabic":"لَيْسَ","transliteration":"laysa","french":"ne pas être","category":"verbe","lessonId":1,"notes":""},{"id":4,"arabic":"أَجَابَ / يُجِيبُ","transliteration":"ajāba / yujību","french":"répondre","category":"verbe","lessonId":1,"notes":""},{"id":5,"arabic":"وَضَعَ / يَضَعُ","transliteration":"waḍaʿa / yaḍaʿu","french":"mettre, placer","category":"verbe","lessonId":1,"notes":""},{"id":6,"arabic":"تَأَمَّلَ / يَتَأَمَّلُ","transliteration":"taʾammala / yataʾammalu","french":"observer, examiner","category":"verbe","lessonId":1,"notes":""},{"id":7,"arabic":"وَلِيَ / يَلِي","transliteration":"waliya / yalī","french":"suivre, venir après","category":"verbe","lessonId":1,"notes":""},{"id":8,"arabic":"أَدْخَلَ / يُدْخِلُ","transliteration":"adkhala / yudkhilu","french":"introduire, ajouter","category":"verbe","lessonId":1,"notes":""},{"id":9,"arabic":"قَرَأَ / يَقْرَأُ","transliteration":"qaraʾa / yaqraʾu","french":"lire","category":"verbe","lessonId":1,"notes":""},{"id":10,"arabic":"ضَبَطَ / يَضْبِطُ","transliteration":"ḍabaṭa / yaḍbiṭu","french":"vocaliser exactement","category":"verbe","lessonId":1,"notes":""},{"id":11,"arabic":"كَوَّنَ / يُكَوِّنُ","transliteration":"kawwana / yukawwinu","french":"former, construire","category":"verbe","lessonId":1,"notes":""},{"id":12,"arabic":"حَوَّلَ / يُحَوِّلُ","transliteration":"ḥawwala / yuḥawwilu","french":"transformer","category":"verbe","lessonId":1,"notes":""},{"id":13,"arabic":"أَكْمَلَ / يُكْمِلُ","transliteration":"akmala / yukmilu","french":"compléter","category":"verbe","lessonId":1,"notes":""},{"id":14,"arabic":"كَتَبَ / يَكْتُبُ","transliteration":"kataba / yaktubu","french":"écrire","category":"verbe","lessonId":1,"notes":""},{"id":15,"arabic":"الْمُدَرِّس","transliteration":"al-mudarris","french":"le professeur","category":"nom","lessonId":1,"notes":""},{"id":16,"arabic":"الطَّالِب","transliteration":"aṭ-ṭālib","french":"l'étudiant","category":"nom","lessonId":1,"notes":""},{"id":17,"arabic":"الْفَصْل","transliteration":"al-faṣl","french":"la classe","category":"nom","lessonId":1,"notes":""},{"id":18,"arabic":"الزَّمِيل","transliteration":"az-zamīl","french":"le camarade","category":"nom","lessonId":1,"notes":""},{"id":19,"arabic":"السَّاعَة","transliteration":"as-sāʿa","french":"la montre, l'heure","category":"nom","lessonId":1,"notes":""},{"id":20,"arabic":"الْأَخ","transliteration":"al-akh","french":"le frère","category":"nom","lessonId":1,"notes":""},{"id":21,"arabic":"الْأُخْت","transliteration":"al-ukht","french":"la sœur","category":"nom","lessonId":1,"notes":""},{"id":22,"arabic":"التَّاجِر","transliteration":"at-tājir","french":"le commerçant","category":"nom","lessonId":1,"notes":""},{"id":23,"arabic":"الْمَدْرَسَة","transliteration":"al-madrasa","french":"l'école","category":"nom","lessonId":1,"notes":""},{"id":24,"arabic":"الْمَدِينَة الْمُنَوَّرَة","transliteration":"al-Madīna al-Munawwara","french":"Médine","category":"nom","lessonId":1,"notes":""},{"id":25,"arabic":"الرُّوبِيَّة","transliteration":"ar-rūbiyya","french":"la roupie","category":"nom","lessonId":1,"notes":""},{"id":26,"arabic":"الْكِتَاب","transliteration":"al-kitāb","french":"le livre","category":"nom","lessonId":1,"notes":""},{"id":27,"arabic":"السَّيَّارَة","transliteration":"as-sayyāra","french":"la voiture","category":"nom","lessonId":1,"notes":""},{"id":28,"arabic":"الْقَلَم","transliteration":"al-qalam","french":"le stylo","category":"nom","lessonId":1,"notes":""},{"id":29,"arabic":"الْمُعْجَم","transliteration":"al-muʿjam","french":"le dictionnaire","category":"nom","lessonId":1,"notes":""},{"id":30,"arabic":"الْحَقِيبَة","transliteration":"al-ḥaqība","french":"le sac","category":"nom","lessonId":1,"notes":""},{"id":31,"arabic":"الْمَسْجِد","transliteration":"al-masjid","french":"la mosquée","category":"nom","lessonId":1,"notes":""},{"id":32,"arabic":"الْمَنَارَة","transliteration":"al-manāra","french":"le minaret","category":"nom","lessonId":1,"notes":""},{"id":33,"arabic":"الْقَمِيص","transliteration":"al-qamīṣ","french":"la chemise","category":"nom","lessonId":1,"notes":""},{"id":34,"arabic":"الدَّفْتَر","transliteration":"ad-daftar","french":"le cahier","category":"nom","lessonId":1,"notes":""},{"id":35,"arabic":"الْمُدِير","transliteration":"al-mudīr","french":"le directeur","category":"nom","lessonId":1,"notes":""},{"id":36,"arabic":"الطَّبِيب","transliteration":"aṭ-ṭabīb","french":"le médecin","category":"nom","lessonId":1,"notes":""},{"id":37,"arabic":"الْمُهَنْدِس","transliteration":"al-muhandis","french":"l'ingénieur","category":"nom","lessonId":1,"notes":""},{"id":38,"arabic":"الدَّرْس","transliteration":"ad-dars","french":"la leçon","category":"nom","lessonId":1,"notes":""},{"id":39,"arabic":"اللُّغَة الْعَرَبِيَّة","transliteration":"al-lugha al-ʿarabiyya","french":"la langue arabe","category":"nom","lessonId":1,"notes":""},{"id":40,"arabic":"الْمَاء","transliteration":"al-māʾ","french":"l'eau","category":"nom","lessonId":1,"notes":""},{"id":41,"arabic":"الِاخْتِبَار","transliteration":"al-ikhtibār","french":"l'examen","category":"nom","lessonId":1,"notes":""},{"id":42,"arabic":"الْغُرْفَة","transliteration":"al-ghurfa","french":"la pièce, la chambre","category":"nom","lessonId":1,"notes":""},{"id":43,"arabic":"الصَّفْحَة","transliteration":"aṣ-ṣafḥa","french":"la page","category":"nom","lessonId":1,"notes":""},{"id":44,"arabic":"الْخُلُق","transliteration":"al-khuluq","french":"le caractère, les bonnes manières","category":"nom","lessonId":1,"notes":""},{"id":45,"arabic":"الْعِلْم","transliteration":"al-ʿilm","french":"la science, le savoir","category":"nom","lessonId":1,"notes":""},{"id":46,"arabic":"الْمَال","transliteration":"al-māl","french":"l'argent, les biens","category":"nom","lessonId":1,"notes":""},{"id":47,"arabic":"ذَكِيّ","transliteration":"dhakiyy","french":"intelligent","category":"adjectif","lessonId":1,"notes":""},{"id":48,"arabic":"مُجْتَهِد","transliteration":"mujtahid","french":"studieux, appliqué","category":"adjectif","lessonId":1,"notes":""},{"id":49,"arabic":"كَسْلَان","transliteration":"kaslān","french":"paresseux","category":"adjectif","lessonId":1,"notes":""},{"id":50,"arabic":"جَمِيل","transliteration":"jamīl","french":"beau","category":"adjectif","lessonId":1,"notes":""},{"id":51,"arabic":"غَالٍ / غَالِيَة","transliteration":"ghālin / ghāliya","french":"cher / chère","category":"adjectif","lessonId":1,"notes":""},{"id":52,"arabic":"رَخِيص","transliteration":"rakhīṣ","french":"bon marché","category":"adjectif","lessonId":1,"notes":""},{"id":53,"arabic":"جَدِيد","transliteration":"jadīd","french":"nouveau","category":"adjectif","lessonId":1,"notes":""},{"id":54,"arabic":"مُتَزَوِّج","transliteration":"mutazawwij","french":"marié","category":"adjectif","lessonId":1,"notes":""},{"id":55,"arabic":"غَنِيّ","transliteration":"ghaniyy","french":"riche","category":"adjectif","lessonId":1,"notes":""},{"id":56,"arabic":"صَعْب","transliteration":"ṣaʿb","french":"difficile","category":"adjectif","lessonId":1,"notes":""},{"id":57,"arabic":"سَهْل","transliteration":"sahl","french":"facile","category":"adjectif","lessonId":1,"notes":""},{"id":58,"arabic":"بَارِد","transliteration":"bārid","french":"froid","category":"adjectif","lessonId":1,"notes":""},{"id":59,"arabic":"قَرِيب","transliteration":"qarīb","french":"proche","category":"adjectif","lessonId":1,"notes":""},{"id":60,"arabic":"بَعِيد","transliteration":"baʿīd","french":"loin","category":"adjectif","lessonId":1,"notes":""},{"id":61,"arabic":"طَوِيل","transliteration":"ṭawīl","french":"long, grand","category":"adjectif","lessonId":1,"notes":""},{"id":62,"arabic":"قَصِير","transliteration":"qaṣīr","french":"court, petit","category":"adjectif","lessonId":1,"notes":""},{"id":63,"arabic":"نَاجِح","transliteration":"nājiḥ","french":"qui réussit","category":"adjectif","lessonId":1,"notes":""},{"id":64,"arabic":"عَزَب","transliteration":"ʿazab","french":"célibataire","category":"adjectif","lessonId":1,"notes":""},{"id":65,"arabic":"صَحِيح","transliteration":"ṣaḥīḥ","french":"correct, juste","category":"adjectif","lessonId":1,"notes":""},{"id":66,"arabic":"السَّلَامُ عَلَيْكُمْ","transliteration":"as-salāmu ʿalaykum","french":"que la paix soit sur vous","category":"expression","lessonId":1,"notes":""},{"id":67,"arabic":"كَيْفَ حَالُكَ؟","transliteration":"kayfa ḥāluka","french":"comment vas-tu ?","category":"expression","lessonId":1,"notes":""},{"id":68,"arabic":"الْحَمْدُ لِلَّه","transliteration":"al-ḥamdu lillāh","french":"louange à Allah","category":"expression","lessonId":1,"notes":""},{"id":69,"arabic":"بِخَيْر","transliteration":"bi-khayr","french":"bien, en bonne santé","category":"expression","lessonId":1,"notes":""},{"id":70,"arabic":"أَيْضًا","transliteration":"ayḍan","french":"aussi","category":"expression","lessonId":1,"notes":""},{"id":71,"arabic":"جِدًّا","transliteration":"jiddan","french":"très, beaucoup","category":"expression","lessonId":1,"notes":""},{"id":72,"arabic":"فَقَطْ","transliteration":"faqaṭ","french":"seulement","category":"expression","lessonId":1,"notes":""},{"id":73,"arabic":"الْآنَ","transliteration":"al-ān","french":"maintenant","category":"expression","lessonId":1,"notes":""},{"id":74,"arabic":"كَمْ؟","transliteration":"kam","french":"combien ?","category":"expression","lessonId":1,"notes":""},{"id":75,"arabic":"أَيْنَ؟","transliteration":"ayna","french":"où ?","category":"expression","lessonId":1,"notes":""},{"id":76,"arabic":"مِنْ أَيْنَ؟","transliteration":"min ayna","french":"d'où ?","category":"expression","lessonId":1,"notes":""},{"id":77,"arabic":"مَائَة","transliteration":"miʾa","french":"cent (100)","category":"nom","lessonId":1,"notes":""},{"id":78,"arabic":"أَلْف","transliteration":"alf","french":"mille (1000)","category":"nom","lessonId":1,"notes":""},{"id":79,"arabic":"أَهْلًا وَسَهْلًا","transliteration":"ahlan wa-sahlan","french":"bienvenue","category":"expression","lessonId":2,"notes":""},{"id":80,"arabic":"مَرْحَبًا بِكَ","transliteration":"marḥaban bika","french":"bienvenue à toi","category":"expression","lessonId":2,"notes":""},{"id":81,"arabic":"مَسْرُور","transliteration":"masrūr","french":"heureux, content","category":"adjectif","lessonId":2,"notes":""},{"id":82,"arabic":"اللِّقَاء","transliteration":"al-liqāʾ","french":"la rencontre","category":"nom","lessonId":2,"notes":""},{"id":83,"arabic":"الِاسْم","transliteration":"al-ism","french":"le nom","category":"nom","lessonId":2,"notes":""},{"id":84,"arabic":"الْوِلَايَات الْمُتَّحِدَة","transliteration":"al-wilāyāt al-muttaḥida","french":"les États-Unis","category":"nom","lessonId":2,"notes":""},{"id":85,"arabic":"الْأُسْتَاذ","transliteration":"al-ustādh","french":"le professeur (titre)","category":"nom","lessonId":2,"notes":""},{"id":86,"arabic":"الْمُسْلِم","transliteration":"al-muslim","french":"le musulman","category":"nom","lessonId":2,"notes":""},{"id":87,"arabic":"الْأَب","transliteration":"al-ab","french":"le père","category":"nom","lessonId":2,"notes":""},{"id":88,"arabic":"الْأُمّ","transliteration":"al-umm","french":"la mère","category":"nom","lessonId":2,"notes":""},{"id":89,"arabic":"الطِّفْل","transliteration":"aṭ-ṭifl","french":"l'enfant","category":"nom","lessonId":2,"notes":""},{"id":90,"arabic":"الْمَكْتَبَة","transliteration":"al-maktaba","french":"la bibliothèque","category":"nom","lessonId":2,"notes":""},{"id":91,"arabic":"الْجَار","transliteration":"al-jār","french":"le voisin","category":"nom","lessonId":2,"notes":""},{"id":92,"arabic":"الْقَرْيَة","transliteration":"al-qarya","french":"le village","category":"nom","lessonId":2,"notes":""},{"id":93,"arabic":"السُّوق","transliteration":"as-sūq","french":"le marché","category":"nom","lessonId":2,"notes":""},{"id":94,"arabic":"الْحَيّ","transliteration":"al-ḥayy","french":"le quartier","category":"nom","lessonId":2,"notes":""},{"id":95,"arabic":"الْجَيْب","transliteration":"al-jayb","french":"la poche","category":"nom","lessonId":2,"notes":""},{"id":96,"arabic":"الْبَرْقِيَّة","transliteration":"al-barqiyya","french":"le télégramme","category":"nom","lessonId":2,"notes":""},{"id":97,"arabic":"مَكْتَب الْبَرِيد","transliteration":"maktab al-barīd","french":"le bureau de poste","category":"nom","lessonId":2,"notes":""},{"id":98,"arabic":"الْمَصْرِف","transliteration":"al-maṣrif","french":"la banque","category":"nom","lessonId":2,"notes":""},{"id":99,"arabic":"النَّهْر","transliteration":"an-nahr","french":"la rivière, le fleuve","category":"nom","lessonId":2,"notes":""},{"id":100,"arabic":"الرِّيَال","transliteration":"ar-riyāl","french":"le riyal","category":"nom","lessonId":2,"notes":""},{"id":101,"arabic":"فَقِير","transliteration":"faqīr","french":"pauvre","category":"adjectif","lessonId":2,"notes":""},{"id":102,"arabic":"جَوْعَان","transliteration":"jawʿān","french":"affamé, qui a faim","category":"adjectif","lessonId":2,"notes":""},{"id":103,"arabic":"نَائِم","transliteration":"nāʾim","french":"endormi","category":"adjectif","lessonId":2,"notes":""},{"id":104,"arabic":"كَبِير","transliteration":"kabīr","french":"grand, âgé","category":"adjectif","lessonId":2,"notes":""},{"id":105,"arabic":"صَغِير","transliteration":"ṣaghīr","french":"petit, jeune","category":"adjectif","lessonId":2,"notes":""},{"id":106,"arabic":"جَيِّد","transliteration":"jayyid","french":"bon, bien","category":"adjectif","lessonId":2,"notes":""},{"id":107,"arabic":"كَثِير","transliteration":"kathīr","french":"beaucoup, nombreux","category":"adjectif","lessonId":2,"notes":""},{"id":108,"arabic":"الْمُمَرِّضَة","transliteration":"al-mumarriḍa","french":"l'infirmière","category":"nom","lessonId":2,"notes":""},{"id":109,"arabic":"الْعِرَاق","transliteration":"al-ʿIrāq","french":"l'Irak","category":"nom","lessonId":2,"notes":""},{"id":110,"arabic":"جَاءَ / يَجِيءُ","transliteration":"jāʾa / yajīʾu","french":"venir","category":"verbe","lessonId":3,"notes":""},{"id":111,"arabic":"رَأَى / يَرَى","transliteration":"raʾā / yarā","french":"voir","category":"verbe","lessonId":3,"notes":""},{"id":112,"arabic":"اسْتَعْمَلَ / يَسْتَعْمِلُ","transliteration":"istaʿmala / yastaʿmilu","french":"utiliser","category":"verbe","lessonId":3,"notes":""},{"id":113,"arabic":"رَبَطَ / يَرْبِطُ","transliteration":"rabaṭa / yarbiṭu","french":"relier","category":"verbe","lessonId":3,"notes":""},{"id":114,"arabic":"وَجَّهَ / يُوَجِّهُ","transliteration":"wajjaha / yuwajjihu","french":"adresser, diriger","category":"verbe","lessonId":3,"notes":""},{"id":115,"arabic":"أَشَارَ / يُشِيرُ","transliteration":"ashāra / yushīru","french":"indiquer, montrer","category":"verbe","lessonId":3,"notes":""},{"id":116,"arabic":"الْخَطّ","transliteration":"al-khaṭṭ","french":"l'écriture","category":"nom","lessonId":3,"notes":""},{"id":117,"arabic":"الْفَتَى","transliteration":"al-fatā","french":"le jeune homme","category":"nom","lessonId":3,"notes":""},{"id":118,"arabic":"الشَّقِيق","transliteration":"ash-shaqīq","french":"le frère germain (même père et mère)","category":"nom","lessonId":3,"notes":""},{"id":119,"arabic":"الْمَهْجَع","transliteration":"al-mahjaʿ","french":"le dortoir","category":"nom","lessonId":3,"notes":""},{"id":120,"arabic":"النَّافِذَة","transliteration":"an-nāfidha","french":"la fenêtre","category":"nom","lessonId":3,"notes":""},{"id":121,"arabic":"الْمِرْحَاض","transliteration":"al-mirḥāḍ","french":"les toilettes","category":"nom","lessonId":3,"notes":""},{"id":122,"arabic":"السَّرِير","transliteration":"as-sarīr","french":"le lit","category":"nom","lessonId":3,"notes":""},{"id":123,"arabic":"الدُّكْتُور","transliteration":"ad-duktūr","french":"le docteur","category":"nom","lessonId":3,"notes":""},{"id":124,"arabic":"الشَّارِع","transliteration":"ash-shāriʿ","french":"la rue","category":"nom","lessonId":3,"notes":""},{"id":125,"arabic":"الْفُنْدُق","transliteration":"al-funduq","french":"l'hôtel","category":"nom","lessonId":3,"notes":""},{"id":126,"arabic":"الْقَاهِرَة","transliteration":"al-Qāhira","french":"Le Caire","category":"nom","lessonId":3,"notes":""},{"id":127,"arabic":"الرِّيَاض","transliteration":"ar-Riyāḍ","french":"Riyad","category":"nom","lessonId":3,"notes":""},{"id":128,"arabic":"اللُّغَة الْفَرَنْسِيَّة","transliteration":"al-lugha al-faransiyya","french":"la langue française","category":"nom","lessonId":3,"notes":""},{"id":129,"arabic":"الْمَوْز","transliteration":"al-mawz","french":"la banane","category":"nom","lessonId":3,"notes":""},{"id":130,"arabic":"الْعِنَب","transliteration":"al-ʿinab","french":"le raisin","category":"nom","lessonId":3,"notes":""},{"id":131,"arabic":"الشَّمْس","transliteration":"ash-shams","french":"le soleil","category":"nom","lessonId":3,"notes":""},{"id":132,"arabic":"الْقَمَر","transliteration":"al-qamar","french":"la lune","category":"nom","lessonId":3,"notes":""},{"id":133,"arabic":"الْكَوْكَب","transliteration":"al-kawkab","french":"l'astre, la planète","category":"nom","lessonId":3,"notes":""},{"id":134,"arabic":"الْمَنَام","transliteration":"al-manām","french":"le rêve, le sommeil","category":"nom","lessonId":3,"notes":""},{"id":135,"arabic":"الثَّمَن","transliteration":"ath-thaman","french":"le prix","category":"nom","lessonId":3,"notes":""},{"id":136,"arabic":"الشَّهْر","transliteration":"ash-shahr","french":"le mois","category":"nom","lessonId":3,"notes":""},{"id":137,"arabic":"السَّنَة","transliteration":"as-sana","french":"l'année","category":"nom","lessonId":3,"notes":""},{"id":138,"arabic":"الْيَوْم","transliteration":"al-yawm","french":"le jour, aujourd'hui","category":"nom","lessonId":3,"notes":""},{"id":139,"arabic":"الْجُزْء","transliteration":"al-juzʾ","french":"la partie, le tome","category":"nom","lessonId":3,"notes":""},{"id":140,"arabic":"الْعَالَم","transliteration":"al-ʿālam","french":"le monde","category":"nom","lessonId":3,"notes":""},{"id":141,"arabic":"الْجَامِعَة","transliteration":"al-jāmiʿa","french":"l'université","category":"nom","lessonId":3,"notes":""},{"id":142,"arabic":"الْكُلِّيَّة","transliteration":"al-kulliyya","french":"la faculté","category":"nom","lessonId":3,"notes":""},{"id":143,"arabic":"الْعَمّ","transliteration":"al-ʿamm","french":"l'oncle paternel","category":"nom","lessonId":3,"notes":""},{"id":144,"arabic":"الصَّدِيق","transliteration":"aṣ-ṣadīq","french":"l'ami","category":"nom","lessonId":3,"notes":""},{"id":145,"arabic":"اللَّاعِب","transliteration":"al-lāʿib","french":"le joueur","category":"nom","lessonId":3,"notes":""},{"id":146,"arabic":"الْفَرِيق","transliteration":"al-farīq","french":"l'équipe","category":"nom","lessonId":3,"notes":""},{"id":147,"arabic":"حَسَن","transliteration":"ḥasan","french":"bon, beau","category":"adjectif","lessonId":3,"notes":""},{"id":148,"arabic":"نَظِيف","transliteration":"naẓīf","french":"propre","category":"adjectif","lessonId":3,"notes":""},{"id":149,"arabic":"وَاسِع","transliteration":"wāsiʿ","french":"vaste, spacieux","category":"adjectif","lessonId":3,"notes":""},{"id":150,"arabic":"قَدِيم","transliteration":"qadīm","french":"ancien, vieux","category":"adjectif","lessonId":3,"notes":""},{"id":151,"arabic":"شَهِير","transliteration":"shahīr","french":"célèbre","category":"adjectif","lessonId":3,"notes":""},{"id":152,"arabic":"مَرِيض","transliteration":"marīḍ","french":"malade","category":"adjectif","lessonId":3,"notes":""},{"id":153,"arabic":"طَيِّب","transliteration":"ṭayyib","french":"bon, gentil","category":"adjectif","lessonId":3,"notes":""},{"id":154,"arabic":"قَوِيّ","transliteration":"qawiyy","french":"fort","category":"adjectif","lessonId":3,"notes":""},{"id":155,"arabic":"أَمْسِ","transliteration":"amsi","french":"hier","category":"expression","lessonId":3,"notes":""},{"id":156,"arabic":"بَلَى","transliteration":"balā","french":"si, bien sûr (réponse à une négation)","category":"expression","lessonId":3,"notes":""},{"id":157,"arabic":"شُكْرًا","transliteration":"shukran","french":"merci","category":"expression","lessonId":3,"notes":""},{"id":158,"arabic":"مَا شَاءَ اللَّه","transliteration":"mā shāʾa Allāh","french":"ce qu'Allah a voulu (admiration)","category":"expression","lessonId":3,"notes":""},{"id":159,"arabic":"أَيُّهُمَا؟","transliteration":"ayyuhumā","french":"lequel des deux ?","category":"expression","lessonId":3,"notes":""},{"id":160,"arabic":"ذَهَبَ / يَذْهَبُ","transliteration":"dhahaba / yadhhabu","french":"aller","category":"verbe","lessonId":4,"notes":""},{"id":161,"arabic":"رَجَعَ / يَرْجِعُ","transliteration":"rajaʿa / yarjiʿu","french":"revenir, rentrer","category":"verbe","lessonId":4,"notes":""},{"id":162,"arabic":"قَالَ / يَقُولُ","transliteration":"qāla / yaqūlu","french":"dire","category":"verbe","lessonId":4,"notes":""},{"id":163,"arabic":"صَحَّحَ / يُصَحِّحُ","transliteration":"ṣaḥḥaḥa / yuṣaḥḥiḥu","french":"corriger","category":"verbe","lessonId":4,"notes":""},{"id":164,"arabic":"الْخَال","transliteration":"al-khāl","french":"l'oncle maternel","category":"nom","lessonId":4,"notes":""},{"id":165,"arabic":"الْخَالَة","transliteration":"al-khāla","french":"la tante maternelle","category":"nom","lessonId":4,"notes":""},{"id":166,"arabic":"الْحِصَّة","transliteration":"al-ḥiṣṣa","french":"le cours, la séance","category":"nom","lessonId":4,"notes":""},{"id":167,"arabic":"الْمَلْعَب","transliteration":"al-malʿab","french":"le terrain de sport","category":"nom","lessonId":4,"notes":""},{"id":168,"arabic":"الْمَطْبَخ","transliteration":"al-maṭbakh","french":"la cuisine","category":"nom","lessonId":4,"notes":""},{"id":169,"arabic":"الْمُسْتَشْفَى","transliteration":"al-mustashfā","french":"l'hôpital","category":"nom","lessonId":4,"notes":""},{"id":170,"arabic":"الْوَلَد","transliteration":"al-walad","french":"le garçon, l'enfant","category":"nom","lessonId":4,"notes":""},{"id":171,"arabic":"الْبِنْت","transliteration":"al-bint","french":"la fille","category":"nom","lessonId":4,"notes":""},{"id":172,"arabic":"مَكَّة","transliteration":"Makka","french":"La Mecque","category":"nom","lessonId":4,"notes":""},{"id":173,"arabic":"بَغْدَاد","transliteration":"Baghdād","french":"Bagdad","category":"nom","lessonId":4,"notes":""},{"id":174,"arabic":"جُدَّة","transliteration":"Judda","french":"Djeddah","category":"nom","lessonId":4,"notes":""},{"id":175,"arabic":"مَتَى؟","transliteration":"matā","french":"quand ?","category":"expression","lessonId":4,"notes":""},{"id":176,"arabic":"لِمَاذَا؟","transliteration":"limādhā","french":"pourquoi ?","category":"expression","lessonId":4,"notes":""},{"id":177,"arabic":"لَا بَأْسَ","transliteration":"lā baʾsa","french":"ce n'est rien, pas de mal","category":"expression","lessonId":4,"notes":""},{"id":178,"arabic":"أَجَلْ","transliteration":"ajal","french":"oui (synonyme de نَعَمْ)","category":"expression","lessonId":4,"notes":""},{"id":179,"arabic":"فَتَحَ / يَفْتَحُ","transliteration":"fataḥa / yaftaḥu","french":"ouvrir","category":"verbe","lessonId":5,"notes":""},{"id":180,"arabic":"كَسَرَ / يَكْسِرُ","transliteration":"kasara / yaksiru","french":"casser","category":"verbe","lessonId":5,"notes":""},{"id":181,"arabic":"فَهِمَ / يَفْهَمُ","transliteration":"fahima / yafhamu","french":"comprendre","category":"verbe","lessonId":5,"notes":""},{"id":182,"arabic":"حَفِظَ / يَحْفَظُ","transliteration":"ḥafiẓa / yaḥfaẓu","french":"mémoriser, apprendre par cœur","category":"verbe","lessonId":5,"notes":""},{"id":183,"arabic":"شَرِبَ / يَشْرَبُ","transliteration":"shariba / yashrabu","french":"boire","category":"verbe","lessonId":5,"notes":""},{"id":184,"arabic":"سَمِعَ / يَسْمَعُ","transliteration":"samiʿa / yasmaʿu","french":"entendre","category":"verbe","lessonId":5,"notes":""},{"id":185,"arabic":"غَسَلَ / يَغْسِلُ","transliteration":"ghasala / yaghsilu","french":"laver","category":"verbe","lessonId":5,"notes":""},{"id":186,"arabic":"أَكَلَ / يَأْكُلُ","transliteration":"akala / yaʾkulu","french":"manger","category":"verbe","lessonId":5,"notes":""},{"id":187,"arabic":"ضَرَبَ / يَضْرِبُ","transliteration":"ḍaraba / yaḍribu","french":"frapper","category":"verbe","lessonId":5,"notes":""},{"id":188,"arabic":"قَتَلَ / يَقْتُلُ","transliteration":"qatala / yaqtulu","french":"tuer","category":"verbe","lessonId":5,"notes":""},{"id":189,"arabic":"دَخَلَ / يَدْخُلُ","transliteration":"dakhala / yadkhulu","french":"entrer","category":"verbe","lessonId":5,"notes":""},{"id":190,"arabic":"جَلَسَ / يَجْلِسُ","transliteration":"jalasa / yajlisu","french":"s'asseoir","category":"verbe","lessonId":5,"notes":""},{"id":191,"arabic":"عَيَّنَ / يُعَيِّنُ","transliteration":"ʿayyana / yuʿayyinu","french":"désigner, identifier","category":"verbe","lessonId":5,"notes":""},{"id":192,"arabic":"الْبَاب","transliteration":"al-bāb","french":"la porte","category":"nom","lessonId":5,"notes":""},{"id":193,"arabic":"الْمَكْتَب","transliteration":"al-maktab","french":"le bureau","category":"nom","lessonId":5,"notes":""},{"id":194,"arabic":"السُّورَة","transliteration":"as-sūra","french":"la sourate","category":"nom","lessonId":5,"notes":""},{"id":195,"arabic":"سُورَة الْفَجْر","transliteration":"sūrat al-Fajr","french":"sourate Al-Fajr (L'Aube)","category":"nom","lessonId":5,"notes":""},{"id":196,"arabic":"سُورَة التِّين","transliteration":"sūrat at-Tīn","french":"sourate At-Tīn (Le Figuier)","category":"nom","lessonId":5,"notes":""},{"id":197,"arabic":"الْجَوَاب","transliteration":"al-jawāb","french":"la réponse","category":"nom","lessonId":5,"notes":""},{"id":198,"arabic":"السُّؤَال","transliteration":"as-suʾāl","french":"la question","category":"nom","lessonId":5,"notes":""},{"id":199,"arabic":"الْقُرْآن","transliteration":"al-Qurʾān","french":"le Coran","category":"nom","lessonId":5,"notes":""},{"id":200,"arabic":"الْقَهْوَة","transliteration":"al-qahwa","french":"le café","category":"nom","lessonId":5,"notes":""},{"id":201,"arabic":"الضَّيْف","transliteration":"aḍ-ḍayf","french":"l'invité","category":"nom","lessonId":5,"notes":""},{"id":202,"arabic":"الْمِنْدِيل","transliteration":"al-mindīl","french":"le mouchoir","category":"nom","lessonId":5,"notes":""},{"id":203,"arabic":"الزَّوْجَة","transliteration":"az-zawja","french":"l'épouse","category":"nom","lessonId":5,"notes":""},{"id":204,"arabic":"الْبَقَرَة","transliteration":"al-baqara","french":"la vache","category":"nom","lessonId":5,"notes":""},{"id":205,"arabic":"الْحَيَّة","transliteration":"al-ḥayya","french":"le serpent","category":"nom","lessonId":5,"notes":""},{"id":206,"arabic":"الْعَصَا","transliteration":"al-ʿaṣā","french":"le bâton","category":"nom","lessonId":5,"notes":""},{"id":207,"arabic":"الْحَجَر","transliteration":"al-ḥajar","french":"la pierre","category":"nom","lessonId":5,"notes":""},{"id":208,"arabic":"الْأَذَان","transliteration":"al-adhān","french":"l'appel à la prière","category":"nom","lessonId":5,"notes":""},{"id":209,"arabic":"السَّبُّورَة","transliteration":"as-sabbūra","french":"le tableau","category":"nom","lessonId":5,"notes":""},{"id":210,"arabic":"الدُّكَّان","transliteration":"ad-dukkān","french":"la boutique","category":"nom","lessonId":5,"notes":""},{"id":211,"arabic":"الْبَقَّال","transliteration":"al-baqqāl","french":"l'épicier","category":"nom","lessonId":5,"notes":""},{"id":212,"arabic":"الْخُبْز","transliteration":"al-khubz","french":"le pain","category":"nom","lessonId":5,"notes":""},{"id":213,"arabic":"التُّفَّاح","transliteration":"at-tuffāḥ","french":"la pomme","category":"nom","lessonId":5,"notes":""},{"id":214,"arabic":"النَّاس","transliteration":"an-nās","french":"les gens","category":"nom","lessonId":5,"notes":""},{"id":215,"arabic":"مَكْسُور","transliteration":"maksūr","french":"cassé","category":"adjectif","lessonId":5,"notes":""}]};
+
+      var STATUS_LABELS = { a_faire: "À faire", en_cours: "En cours", terminee: "Terminée" };
+      var CATEGORY_LABELS = { verbe: "Verbe", nom: "Nom", adjectif: "Adjectif", expression: "Expression", mot: "Mot" };
+      var MASTERY_LABELS = { nouveau: "Nouveau", en_cours: "En cours", acquis: "Acquis" };
+      var FICHE_KIND_LABELS = { grammaire: "Grammaire", vocabulaire: "Vocabulaire", autre: "Autre" };
+      var STORAGE_KEY = "cours-d-arabe-progression-v1";
+
+      /* ---------- Progression locale (navigateur de chaque visiteur) ---------- */
+      var storageOk = true;
+      var progress = { lessons: {}, words: {} };
+      try {
+        var saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === "object") {
+            progress.lessons = parsed.lessons || {};
+            progress.words = parsed.words || {};
+          }
+        }
+      } catch (e) {
+        storageOk = false;
+      }
+      function saveProgress() {
+        if (!storageOk) return;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {
+          storageOk = false;
+          document.getElementById("storage-warning").hidden = false;
+        }
+      }
+      if (!storageOk) document.getElementById("storage-warning").hidden = false;
+
+      function lessonStatus(lesson) {
+        var s = progress.lessons[lesson.id];
+        return STATUS_LABELS[s] ? s : "a_faire";
+      }
+      function wordState(word) {
+        var w = progress.words[word.id];
+        if (!w) return { mastery: "nouveau", reviewCount: 0, correctCount: 0 };
+        return {
+          mastery: MASTERY_LABELS[w.mastery] ? w.mastery : "nouveau",
+          reviewCount: w.reviewCount || 0,
+          correctCount: w.correctCount || 0
+        };
+      }
+
+      /* ---------- Utilitaires ---------- */
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+      var ARABIC_RE = /([؀-ۿ][؀-ۿ،؟]*(?: [؀-ۿ][؀-ۿ،؟]*)*)/g;
+      function mixed(text) {
+        return String(text == null ? "" : text).split(ARABIC_RE).map(function (part) {
+          if (/[؀-ۿ]/.test(part)) {
+            return '<bdi class="font-arabic" lang="ar">' + esc(part) + "</bdi>";
+          }
+          return esc(part);
+        }).join("");
+      }
+      function lessonTitle(id) {
+        if (id == null) return null;
+        for (var i = 0; i < DATA.lessons.length; i++) {
+          if (DATA.lessons[i].id === id) return DATA.lessons[i].title;
+        }
+        return null;
+      }
+      function shuffle(items) {
+        var copy = items.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+      function plural(n, word) { return n + " " + word + (n > 1 ? "s" : ""); }
+
+      /* ---------- Bandeau ---------- */
+      function renderHero() {
+        var done = DATA.lessons.filter(function (l) { return lessonStatus(l) === "terminee"; }).length;
+        var acquired = DATA.words.filter(function (w) { return wordState(w).mastery === "acquis"; }).length;
+        document.getElementById("hero-stats").textContent =
+          plural(done, "leçon") + " terminée" + (done > 1 ? "s" : "") + " sur " + DATA.lessons.length +
+          " · " + plural(DATA.words.length, "mot") + " · " + acquired + " acquis" +
+          " · " + plural(DATA.fiches.length, "fiche");
+        var bar = document.getElementById("hero-progress");
+        bar.setAttribute("aria-valuemax", String(DATA.lessons.length));
+        bar.setAttribute("aria-valuenow", String(done));
+        document.getElementById("hero-progress-fill").style.width =
+          (DATA.lessons.length ? (done / DATA.lessons.length) * 100 : 0) + "%";
+      }
+
+      /* ---------- Onglets ---------- */
+      var currentTab = "lecons";
+      function setTab(tab) {
+        currentTab = tab;
+        var buttons = document.querySelectorAll("#tabs button");
+        buttons.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-tab") === tab ? "true" : "false");
+        });
+        ["lecons", "fiches", "vocabulaire", "reviser"].forEach(function (key) {
+          document.getElementById("panel-" + key).hidden = key !== tab;
+        });
+        window.scrollTo(0, 0);
+      }
+      document.getElementById("tabs").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-tab]");
+        if (btn) setTab(btn.getAttribute("data-tab"));
+      });
+      document.getElementById("hero-review-btn").addEventListener("click", function () {
+        setTab("reviser");
+      });
+
+      /* ---------- Leçons ---------- */
+      function renderLessons() {
+        var html = DATA.lessons.map(function (lesson) {
+          var status = lessonStatus(lesson);
+          var lessonWords = DATA.words.filter(function (w) { return w.lessonId === lesson.id; });
+          var acquired = lessonWords.filter(function (w) { return wordState(w).mastery === "acquis"; }).length;
+          var badgeCls = status === "terminee" ? "badge done" : status === "en_cours" ? "badge doing" : "badge";
+          var statusBtns = Object.keys(STATUS_LABELS).map(function (s) {
+            return '<button type="button" class="chip" data-lesson-status="' + s + '" data-lesson-id="' + lesson.id +
+              '" aria-pressed="' + (status === s) + '">' + STATUS_LABELS[s] + "</button>";
+          }).join("");
+          return '<li class="card">' +
+            '<div class="card-head"><div>' +
+              "<h3>" + esc(lesson.title) + "</h3>" +
+              (lesson.pages ? '<p class="pages">' + esc(lesson.pages) + "</p>" : "") +
+            '</div><span class="' + badgeCls + '">' + STATUS_LABELS[status] + "</span></div>" +
+            (lesson.notes ? '<p class="notes">' + mixed(lesson.notes) + "</p>" : "") +
+            (lessonWords.length
+              ? '<p class="words-line">' + plural(lessonWords.length, "mot") + " de vocabulaire" +
+                (acquired ? " · " + acquired + " acquis" : "") + " : " +
+                '<span class="font-arabic" dir="rtl" lang="ar">' +
+                lessonWords.map(function (w) { return esc(w.arabic); }).join(" · ") + "</span></p>"
+              : "") +
+            '<div class="status-row" role="group" aria-label="Avancement de ' + esc(lesson.title) + '">' +
+              statusBtns +
+              '<button type="button" class="link-btn" data-review-lesson="' + lesson.id + '">Réviser ces mots</button>' +
+            "</div></li>";
+        }).join("");
+        document.getElementById("lessons-list").innerHTML = html;
+      }
+      document.getElementById("lessons-list").addEventListener("click", function (e) {
+        var statusBtn = e.target.closest("button[data-lesson-status]");
+        if (statusBtn) {
+          progress.lessons[statusBtn.getAttribute("data-lesson-id")] =
+            statusBtn.getAttribute("data-lesson-status");
+          saveProgress();
+          renderHero();
+          renderLessons();
+          return;
+        }
+        var reviewBtn = e.target.closest("button[data-review-lesson]");
+        if (reviewBtn) {
+          review.lessonId = Number(reviewBtn.getAttribute("data-review-lesson"));
+          document.getElementById("review-lesson-filter").value = String(review.lessonId);
+          resetSession();
+          setTab("reviser");
+        }
+      });
+
+      /* ---------- Fiches ---------- */
+      var ficheKindFilter = "toutes";
+      var ficheLessonFilter = "toutes";
+      var openFicheId = DATA.fiches.length ? DATA.fiches[0].id : null;
+
+      function fillLessonSelect(select, allLabel) {
+        select.innerHTML = '<option value="toutes">' + esc(allLabel) + "</option>" +
+          DATA.lessons.map(function (l) {
+            return '<option value="' + l.id + '">' + esc(l.title) + "</option>";
+          }).join("");
+      }
+      function renderFicheKindFilters() {
+        var kinds = ["toutes", "grammaire", "vocabulaire", "autre"];
+        document.getElementById("fiche-kind-filters").innerHTML = kinds.map(function (k) {
+          return '<button type="button" class="chip" data-fiche-kind="' + k + '" aria-pressed="' +
+            (ficheKindFilter === k) + '">' + (k === "toutes" ? "Toutes" : FICHE_KIND_LABELS[k]) + "</button>";
+        }).join("");
+      }
+      function renderFiches() {
+        renderFicheKindFilters();
+        var filtered = DATA.fiches.filter(function (f) {
+          if (ficheKindFilter !== "toutes" && f.kind !== ficheKindFilter) return false;
+          if (ficheLessonFilter !== "toutes" && f.lessonId !== Number(ficheLessonFilter)) return false;
+          return true;
+        });
+        document.getElementById("fiche-count").textContent =
+          plural(filtered.length, "fiche") + " sur " + DATA.fiches.length;
+        if (!filtered.length) {
+          document.getElementById("fiches-list").innerHTML =
+            '<li class="empty">Aucune fiche dans cette catégorie.</li>';
+          return;
+        }
+        document.getElementById("fiches-list").innerHTML = filtered.map(function (fiche) {
+          var open = openFicheId === fiche.id;
+          var meta = FICHE_KIND_LABELS[fiche.kind] +
+            (lessonTitle(fiche.lessonId) ? " · " + lessonTitle(fiche.lessonId) : "") +
+            (fiche.source ? " · " + fiche.source : "");
+          var body = "";
+          if (open) {
+            var lines = fiche.body ? fiche.body.split("\n").map(function (line) {
+              return line.trim() === "" ? '<div class="spacer"></div>' : "<p>" + mixed(line) + "</p>";
+            }).join("") : "";
+            var examples = "";
+            if (fiche.examples) {
+              var items = fiche.examples.split("\n").filter(function (l) { return l.trim() !== ""; })
+                .map(function (line) {
+                  var parts = line.split("||");
+                  var arabic = (parts[0] || "").trim();
+                  var french = parts.slice(1).join("||").trim();
+                  return "<li>" +
+                    '<p class="ar font-arabic" dir="rtl" lang="ar">' + esc(arabic) + "</p>" +
+                    (french ? '<p class="fr">' + esc(french) + "</p>" : "") + "</li>";
+                }).join("");
+              if (items) examples = "<h4>Exemples du livre</h4>" + '<ul class="examples">' + items + "</ul>";
+            }
+            body = '<div class="fiche-body">' + lines + examples + "</div>";
+          }
+          return '<li class="card fiche-card">' +
+            '<button type="button" class="fiche-toggle" data-fiche-id="' + fiche.id +
+              '" aria-expanded="' + open + '">' +
+              '<span class="head"><span>' +
+                '<span class="fiche-title">' + mixed(fiche.title) + "</span>" +
+                (fiche.summary ? '<span class="fiche-summary">' + mixed(fiche.summary) + "</span>" : "") +
+                '<span class="fiche-meta">' + esc(meta) + "</span>" +
+              '</span><span class="fiche-chevron" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></span>" +
+            "</button>" + body + "</li>";
+        }).join("");
+      }
+      document.getElementById("fiche-kind-filters").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-fiche-kind]");
+        if (!btn) return;
+        ficheKindFilter = btn.getAttribute("data-fiche-kind");
+        renderFiches();
+      });
+      document.getElementById("fiche-lesson-filter").addEventListener("change", function (e) {
+        ficheLessonFilter = e.target.value;
+        renderFiches();
+      });
+      document.getElementById("fiches-list").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-fiche-id]");
+        if (!btn) return;
+        var id = Number(btn.getAttribute("data-fiche-id"));
+        openFicheId = openFicheId === id ? null : id;
+        renderFiches();
+      });
+
+      /* ---------- Vocabulaire ---------- */
+      var vocabSearch = "";
+      var vocabMastery = "tous";
+      var vocabLesson = "toutes";
+      var vocabCategory = "toutes";
+
+      function renderVocabMasteryFilters() {
+        var values = ["tous", "nouveau", "en_cours", "acquis"];
+        document.getElementById("vocab-mastery-filters").innerHTML = values.map(function (m) {
+          return '<button type="button" class="chip" data-vocab-mastery="' + m + '" aria-pressed="' +
+            (vocabMastery === m) + '">' + (m === "tous" ? "Tous" : MASTERY_LABELS[m]) + "</button>";
+        }).join("");
+      }
+      function renderVocab() {
+        renderVocabMasteryFilters();
+        var q = vocabSearch.trim().toLowerCase();
+        var filtered = DATA.words.filter(function (w) {
+          if (vocabMastery !== "tous" && wordState(w).mastery !== vocabMastery) return false;
+          if (vocabLesson !== "toutes" && w.lessonId !== Number(vocabLesson)) return false;
+          if (vocabCategory !== "toutes" && w.category !== vocabCategory) return false;
+          if (!q) return true;
+          return w.arabic.indexOf(vocabSearch.trim()) !== -1 ||
+            w.french.toLowerCase().indexOf(q) !== -1 ||
+            (w.transliteration || "").toLowerCase().indexOf(q) !== -1;
+        });
+        document.getElementById("vocab-count").textContent =
+          plural(filtered.length, "mot") + " sur " + DATA.words.length;
+        document.getElementById("vocab-empty").hidden = filtered.length > 0;
+        document.getElementById("vocab-list").innerHTML = filtered.map(function (word) {
+          var state = wordState(word);
+          var meta = CATEGORY_LABELS[word.category] +
+            (word.transliteration ? " · " + word.transliteration : "") +
+            (lessonTitle(word.lessonId) ? " · " + lessonTitle(word.lessonId) : "");
+          var masteryLine = '<span class="' + (state.mastery === "acquis" ? "acquis" : "") + '">' +
+            MASTERY_LABELS[state.mastery] + "</span>" +
+            (state.reviewCount > 0
+              ? " · revu " + state.reviewCount + " fois, su " + state.correctCount + " fois"
+              : "");
+          return "<li><div class=\"word-row\"><div>" +
+            '<p class="word-fr">' + esc(word.french) + "</p>" +
+            '<p class="word-meta">' + esc(meta) + "</p>" +
+            (word.notes ? '<p class="word-meta">' + esc(word.notes) + "</p>" : "") +
+            '<p class="word-mastery">' + masteryLine + "</p>" +
+            '</div><p class="word-ar font-arabic" dir="rtl" lang="ar">' + esc(word.arabic) + "</p>" +
+            "</div></li>";
+        }).join("");
+      }
+      document.getElementById("vocab-search").addEventListener("input", function (e) {
+        vocabSearch = e.target.value;
+        renderVocab();
+      });
+      document.getElementById("vocab-mastery-filters").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-vocab-mastery]");
+        if (!btn) return;
+        vocabMastery = btn.getAttribute("data-vocab-mastery");
+        renderVocab();
+      });
+      document.getElementById("vocab-lesson-filter").addEventListener("change", function (e) {
+        vocabLesson = e.target.value;
+        renderVocab();
+      });
+      document.getElementById("vocab-category-filter").addEventListener("change", function (e) {
+        vocabCategory = e.target.value;
+        renderVocab();
+      });
+
+      /* ---------- Révision (cartes mémoire) ---------- */
+      var review = {
+        direction: "ar-fr",
+        lessonId: "toutes",
+        onlyToWork: false,
+        queue: null,
+        index: 0,
+        flipped: false,
+        knownCount: 0,
+        againCount: 0
+      };
+      function reviewPool() {
+        return DATA.words.filter(function (w) {
+          if (review.lessonId !== "toutes" && w.lessonId !== Number(review.lessonId)) return false;
+          if (review.onlyToWork && wordState(w).mastery === "acquis") return false;
+          return true;
+        });
+      }
+      function resetSession() {
+        review.queue = null;
+        review.index = 0;
+        review.flipped = false;
+        review.knownCount = 0;
+        review.againCount = 0;
+        renderReview();
+      }
+      function startSession() {
+        review.queue = shuffle(reviewPool().map(function (w) { return w.id; }));
+        review.index = 0;
+        review.flipped = false;
+        review.knownCount = 0;
+        review.againCount = 0;
+        renderReview();
+      }
+      function answerCard(known) {
+        var id = review.queue[review.index];
+        var word = null;
+        for (var i = 0; i < DATA.words.length; i++) {
+          if (DATA.words[i].id === id) word = DATA.words[i];
+        }
+        if (!word) return;
+        var state = wordState(word);
+        var reviewCount = state.reviewCount + 1;
+        var correctCount = state.correctCount + (known ? 1 : 0);
+        var mastery = !known ? "en_cours" : correctCount >= 3 ? "acquis" : "en_cours";
+        progress.words[word.id] = {
+          mastery: mastery, reviewCount: reviewCount, correctCount: correctCount
+        };
+        saveProgress();
+        if (known) review.knownCount++; else review.againCount++;
+        review.flipped = false;
+        review.index++;
+        renderHero();
+        renderLessons();
+        renderVocab();
+        renderReview();
+      }
+      function renderReview() {
+        var area = document.getElementById("review-area");
+        var pool = reviewPool();
+        if (review.queue === null) {
+          area.innerHTML =
+            '<div class="review-center">' +
+              '<p class="review-big-ar font-arabic" dir="rtl" lang="ar">رَاجِعْ</p>' +
+              "<p>" + plural(pool.length, "carte") + " à réviser. Touche la carte pour voir la " +
+              "réponse, puis dis si tu savais. Un mot devient « acquis » après 3 bonnes réponses.</p>" +
+              '<button type="button" class="btn-big" id="review-start"' +
+                (pool.length === 0 ? " disabled" : "") + ">Commencer la révision</button>" +
+              (pool.length === 0
+                ? "<p>Tous les mots de cette sélection sont acquis. Décoche le filtre ou choisis une autre leçon pour les revoir quand même.</p>"
+                : "") +
+            "</div>";
+          var startBtn = document.getElementById("review-start");
+          if (startBtn) startBtn.addEventListener("click", startSession);
+          return;
+        }
+        if (review.index >= review.queue.length) {
+          area.innerHTML =
+            '<div class="review-center">' +
+              '<p class="review-big-ar font-arabic" dir="rtl" lang="ar">أَحْسَنْتَ</p>' +
+              "<p><strong>Session terminée</strong></p>" +
+              "<p>" + plural(review.knownCount, "mot") + " su" + (review.knownCount > 1 ? "s" : "") +
+              " · " + review.againCount + " à revoir. Ta progression est sauvegardée dans ce navigateur.</p>" +
+              '<button type="button" class="btn-big" id="review-restart"' +
+                (pool.length === 0 ? " disabled" : "") + ">Recommencer</button> " +
+              '<button type="button" class="btn-ghost" id="review-back">Retour</button>' +
+            "</div>";
+          var restartBtn = document.getElementById("review-restart");
+          if (restartBtn) restartBtn.addEventListener("click", startSession);
+          document.getElementById("review-back").addEventListener("click", resetSession);
+          return;
+        }
+        var currentId = review.queue[review.index];
+        var current = null;
+        for (var i = 0; i < DATA.words.length; i++) {
+          if (DATA.words[i].id === currentId) current = DATA.words[i];
+        }
+        if (!current) { resetSession(); return; }
+        var cardInner;
+        if (review.direction === "ar-fr") {
+          cardInner = '<span class="ar font-arabic" dir="rtl" lang="ar">' + esc(current.arabic) + "</span>" +
+            (review.flipped
+              ? '<span class="answer-fr">' + esc(current.french) + "</span>" +
+                (current.transliteration
+                  ? '<span class="translit">' + esc(current.transliteration) + "</span>" : "")
+              : '<span class="hint">Touche pour voir la traduction</span>');
+        } else {
+          cardInner = '<span class="fr">' + esc(current.french) + "</span>" +
+            (review.flipped
+              ? '<span class="ar answer-ar font-arabic" dir="rtl" lang="ar">' + esc(current.arabic) + "</span>" +
+                (current.transliteration
+                  ? '<span class="translit">' + esc(current.transliteration) + "</span>" : "")
+              : '<span class="hint">Touche pour voir le mot en arabe</span>');
+        }
+        if (review.flipped && current.notes) {
+          cardInner += '<span class="word-notes">' + esc(current.notes) + "</span>";
+        }
+        area.innerHTML =
+          '<p class="session-meta" aria-live="polite">Carte ' + (review.index + 1) + " sur " +
+            review.queue.length + " · sues : " + review.knownCount +
+            " · à revoir : " + review.againCount + "</p>" +
+          '<div class="progress-track session-track"><div class="progress-fill" style="width:' +
+            (review.queue.length ? (review.index / review.queue.length) * 100 : 0) + '%"></div></div>' +
+          '<button type="button" class="flashcard" id="flashcard" aria-label="' +
+            (review.flipped ? "Masquer la réponse" : "Afficher la réponse") + '">' + cardInner + "</button>" +
+          (review.flipped
+            ? '<div class="answer-row">' +
+                '<button type="button" class="btn-again" id="answer-again">À revoir</button>' +
+                '<button type="button" class="btn-known" id="answer-known">Je savais</button>' +
+              "</div>"
+            : '<button type="button" class="btn-show" id="answer-show">Voir la réponse</button>') +
+          '<button type="button" class="btn-stop" id="review-stop">Arrêter la session</button>';
+        document.getElementById("flashcard").addEventListener("click", function () {
+          review.flipped = !review.flipped;
+          renderReview();
+        });
+        var showBtn = document.getElementById("answer-show");
+        if (showBtn) showBtn.addEventListener("click", function () {
+          review.flipped = true;
+          renderReview();
+        });
+        var againBtn = document.getElementById("answer-again");
+        if (againBtn) againBtn.addEventListener("click", function () { answerCard(false); });
+        var knownBtn = document.getElementById("answer-known");
+        if (knownBtn) knownBtn.addEventListener("click", function () { answerCard(true); });
+        document.getElementById("review-stop").addEventListener("click", resetSession);
+      }
+      document.getElementById("direction-toggle").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-direction]");
+        if (!btn) return;
+        review.direction = btn.getAttribute("data-direction");
+        review.flipped = false;
+        document.querySelectorAll("#direction-toggle button").forEach(function (b) {
+          b.setAttribute("aria-pressed",
+            b.getAttribute("data-direction") === review.direction ? "true" : "false");
+        });
+        renderReview();
+      });
+      document.getElementById("review-lesson-filter").addEventListener("change", function (e) {
+        review.lessonId = e.target.value;
+        resetSession();
+      });
+      document.getElementById("review-only-towork").addEventListener("change", function (e) {
+        review.onlyToWork = e.target.checked;
+        resetSession();
+      });
+
+      /* ---------- Réinitialisation ---------- */
+      var resetArmed = false;
+      document.getElementById("reset-btn").addEventListener("click", function (e) {
+        var btn = e.currentTarget;
+        if (!resetArmed) {
+          resetArmed = true;
+          btn.textContent = "Confirmer : effacer ma progression sur cet appareil";
+          btn.classList.add("confirm");
+          return;
+        }
+        progress = { lessons: {}, words: {} };
+        saveProgress();
+        resetArmed = false;
+        btn.textContent = "Réinitialiser ma progression";
+        btn.classList.remove("confirm");
+        renderHero();
+        renderLessons();
+        renderVocab();
+        resetSession();
+      });
+
+      /* ---------- Initialisation ---------- */
+      fillLessonSelect(document.getElementById("fiche-lesson-filter"), "Toutes les leçons");
+      fillLessonSelect(document.getElementById("vocab-lesson-filter"), "Toutes les leçons");
+      fillLessonSelect(document.getElementById("review-lesson-filter"), "Toutes les leçons");
+      document.getElementById("vocab-category-filter").innerHTML =
+        '<option value="toutes">Toutes les catégories</option>' +
+        ["verbe", "nom", "adjectif", "expression", "mot"].map(function (c) {
+          return '<option value="' + c + '">' + CATEGORY_LABELS[c] + "s</option>";
+        }).join("");
+      renderHero();
+      renderLessons();
+      renderFiches();
+      renderVocab();
+      renderReview();
+    </script>
+    <script>
+      "use strict";
+      /* ---------- Installation en application (écran d'accueil) ---------- */
+      (function () {
+        var box = document.getElementById("install-box");
+        var row = document.getElementById("install-row");
+        var btn = document.getElementById("install-btn");
+        var steps = document.getElementById("install-steps");
+        var done = document.getElementById("install-done");
+        var deferredPrompt = null;
+
+        function isStandalone() {
+          return (
+            (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+            window.navigator.standalone === true
+          );
+        }
+
+        var ua = window.navigator.userAgent || "";
+        var isIOS =
+          /iphone|ipad|ipod/i.test(ua) ||
+          (/macintosh/i.test(ua) && window.navigator.maxTouchPoints > 1);
+        var isAndroid = /android/i.test(ua);
+        var inAppBrowser = /instagram|fbav|fban|whatsapp|line\//i.test(ua);
+
+        function instructionsHtml() {
+          if (isIOS) {
+            return (
+              "<p>Sur iPhone / iPad, avec Safari :</p>" +
+              "<ol>" +
+              (inAppBrowser
+                ? "<li>Ouvre d'abord ce lien dans <strong>Safari</strong> (l'installation ne marche pas depuis WhatsApp ou Instagram).</li>"
+                : "") +
+              "<li>Touche le bouton <strong>Partager</strong> (le carré avec une flèche vers le haut), en bas de Safari.</li>" +
+              "<li>Fais défiler et touche <strong>« Sur l'écran d'accueil »</strong>.</li>" +
+              "<li>Touche <strong>« Ajouter »</strong> : l'icône « Cours d'arabe » apparaît sur ton écran d'accueil.</li>" +
+              "</ol>" +
+              '<p class="install-note">Sur iPhone, l\'application installée a sa propre progression, ' +
+              "séparée de celle de Safari : elle repartira de zéro la première fois, puis sera " +
+              "sauvegardée dans l'application.</p>"
+            );
+          }
+          if (isAndroid) {
+            return (
+              "<p>Sur Android, avec Chrome :</p>" +
+              "<ol>" +
+              (inAppBrowser
+                ? "<li>Ouvre d'abord ce lien dans <strong>Chrome</strong> (l'installation ne marche pas depuis WhatsApp ou Instagram).</li>"
+                : "") +
+              "<li>Touche le menu <strong>⋮</strong> en haut à droite de Chrome.</li>" +
+              "<li>Touche <strong>« Installer l'application »</strong> ou <strong>« Ajouter à l'écran d'accueil »</strong>.</li>" +
+              "<li>Confirme : l'icône « Cours d'arabe » apparaît sur ton écran d'accueil.</li>" +
+              "</ol>"
+            );
+          }
+          return (
+            "<p>Sur ton téléphone :</p>" +
+            "<ol>" +
+            "<li><strong>iPhone (Safari)</strong> : bouton <strong>Partager</strong>, puis <strong>« Sur l'écran d'accueil »</strong>, puis « Ajouter ».</li>" +
+            "<li><strong>Android (Chrome)</strong> : menu <strong>⋮</strong>, puis <strong>« Installer l'application »</strong> ou « Ajouter à l'écran d'accueil ».</li>" +
+            "</ol>" +
+            '<p class="install-note">Sur ordinateur, Chrome et Edge proposent aussi ' +
+            "« Installer l'application » dans leur menu.</p>"
+          );
+        }
+
+        function showBox() {
+          if (isStandalone()) {
+            box.hidden = true;
+            return;
+          }
+          box.hidden = false;
+        }
+
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          showBox();
+        });
+
+        window.addEventListener("appinstalled", function () {
+          deferredPrompt = null;
+          row.hidden = true;
+          steps.hidden = true;
+          done.hidden = false;
+          box.hidden = false;
+        });
+
+        btn.addEventListener("click", function () {
+          if (deferredPrompt) {
+            var promptEvent = deferredPrompt;
+            deferredPrompt = null;
+            promptEvent["prompt"]();
+            if (promptEvent.userChoice) {
+              promptEvent.userChoice.then(function (choice) {
+                if (!choice || choice.outcome !== "accepted") {
+                  steps.innerHTML = instructionsHtml();
+                  steps.hidden = false;
+                  btn.setAttribute("aria-expanded", "true");
+                }
+              });
+            }
+            return;
+          }
+          if (steps.hidden) {
+            steps.innerHTML = instructionsHtml();
+            steps.hidden = false;
+            btn.setAttribute("aria-expanded", "true");
+          } else {
+            steps.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        if (window.matchMedia) {
+          var mq = window.matchMedia("(display-mode: standalone)");
+          if (mq.addEventListener) mq.addEventListener("change", showBox);
+        }
+
+        showBox();
+      })();
+    </script>
+  <script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
